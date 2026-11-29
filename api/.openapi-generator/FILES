@@ -86,7 +86,9 @@ docs/McpAgents.md
 docs/MeetingAPI.md
 docs/MeetingBooked.md
 docs/MeetingBookingPage.md
+docs/MeetingChoice.md
 docs/MeetingDay.md
+docs/MeetingPersonalBooked.md
 docs/MessageEmailPreference.md
 docs/MessageEmailPreferenceList.md
 docs/MessageNotification.md
@@ -192,7 +194,9 @@ model_listview_view.go
 model_mcp_agents.go
 model_meeting_booked.go
 model_meeting_booking_page.go
+model_meeting_choice.go
 model_meeting_day.go
+model_meeting_personal_booked.go
 model_message_email_preference.go
 model_message_email_preference_list.go
 model_message_notification.go

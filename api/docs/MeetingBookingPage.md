@@ -11,9 +11,10 @@ Name | Type | Description | Notes
 **Meeting** | **string** |  | 
 **Minutes** | **int32** |  | 
 **Online** | **bool** |  | 
-**Organization** | **string** |  | 
+**Organization** | Pointer to **string** |  | [optional] 
 **Status** | **string** |  | 
 **TimeZone** | **string** |  | 
+**Types** | Pointer to [**[]MeetingChoice**](MeetingChoice.md) |  | [optional] 
 **Week** | Pointer to **string** |  | [optional] 
 **With** | **[]string** |  | 
 
@@ -21,7 +22,7 @@ Name | Type | Description | Notes
 
 ### NewMeetingBookingPage
 
-`func NewMeetingBookingPage(meeting string, minutes int32, online bool, organization string, status string, timeZone string, with []string, ) *MeetingBookingPage`
+`func NewMeetingBookingPage(meeting string, minutes int32, online bool, status string, timeZone string, with []string, ) *MeetingBookingPage`
 
 NewMeetingBookingPage instantiates a new MeetingBookingPage object
 This constructor will assign default values to properties that have it defined,
@@ -215,6 +216,11 @@ and a boolean to check if the value has been set.
 
 SetOrganization sets Organization field to given value.
 
+### HasOrganization
+
+`func (o *MeetingBookingPage) HasOrganization() bool`
+
+HasOrganization returns a boolean if a field has been set.
 
 ### GetStatus
 
@@ -255,6 +261,31 @@ and a boolean to check if the value has been set.
 
 SetTimeZone sets TimeZone field to given value.
 
+
+### GetTypes
+
+`func (o *MeetingBookingPage) GetTypes() []MeetingChoice`
+
+GetTypes returns the Types field if non-nil, zero value otherwise.
+
+### GetTypesOk
+
+`func (o *MeetingBookingPage) GetTypesOk() (*[]MeetingChoice, bool)`
+
+GetTypesOk returns a tuple with the Types field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetTypes
+
+`func (o *MeetingBookingPage) SetTypes(v []MeetingChoice)`
+
+SetTypes sets Types field to given value.
+
+### HasTypes
+
+`func (o *MeetingBookingPage) HasTypes() bool`
+
+HasTypes returns a boolean if a field has been set.
 
 ### GetWeek
 

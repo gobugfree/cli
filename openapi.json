@@ -1388,6 +1388,12 @@
           "timeZone": {
             "type": "string"
           },
+          "types": {
+            "items": {
+              "$ref": "#/components/schemas/MeetingChoice"
+            },
+            "type": "array"
+          },
           "week": {
             "type": "string"
           },
@@ -1399,13 +1405,31 @@
           }
         },
         "required": [
-          "organization",
           "meeting",
           "minutes",
           "online",
           "with",
           "timeZone",
           "status"
+        ],
+        "type": "object"
+      },
+      "MeetingChoice": {
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "minutes": {
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "minutes"
         ],
         "type": "object"
       },
@@ -1425,6 +1449,17 @@
         "required": [
           "date",
           "slots"
+        ],
+        "type": "object"
+      },
+      "MeetingPersonalBooked": {
+        "properties": {
+          "link": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "link"
         ],
         "type": "object"
       },
@@ -5820,6 +5855,14 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "description": "Id of the meeting type to show behind a personal link; the first one it offers when left out",
+            "in": "query",
+            "name": "type",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -5844,7 +5887,7 @@
             "description": "Error"
           }
         },
-        "summary": "The page behind a meeting invitation's link: the meeting, and the free times of one week at which every attendee is free, or the booked time; public, the token in the path is the credential",
+        "summary": "The page behind a meeting link, an invitation's or a staff member's personal one: the meeting, and the free times of one week at which every attendee is free, or the booked time; public: the token of an invitation is the credential, the address of a personal link is no secret",
         "tags": [
           "meeting"
         ]
@@ -5888,6 +5931,10 @@
                     "description": "The picked start time, one of the free times of the page (RFC 3339)",
                     "minLength": 1,
                     "type": "string"
+                  },
+                  "typeId": {
+                    "description": "Id of the meeting type to book, for a personal link alone",
+                    "type": "string"
                   }
                 },
                 "required": [
@@ -5902,8 +5949,25 @@
           "required": true
         },
         "responses": {
-          "200": {
-            "description": "JSON when the request accepts application/json, HTML otherwise."
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MeetingPersonalBooked"
+                }
+              }
+            },
+            "description": "The link of the meeting booked with a personal link"
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MeetingPersonalBooked"
+                }
+              }
+            },
+            "description": "The link of a meeting booked with a personal link that the calendar has not confirmed yet"
           },
           "default": {
             "content": {
@@ -5916,7 +5980,7 @@
             "description": "Error"
           }
         },
-        "summary": "Book one of the free times of a meeting invitation: the meeting is written into the host's calendar, which invites everyone; 409 when the time was just taken",
+        "summary": "Book one of the free times of a meeting link: the meeting is written into the host's calendar, which invites everyone; 409 when the time was just taken. A personal link answers with the link of the booked meeting",
         "tags": [
           "meeting"
         ]

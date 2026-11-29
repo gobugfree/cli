@@ -28,6 +28,7 @@ type MeetingAPIGetMeetingByTokenRequest struct {
 	ApiService *MeetingAPIService
 	token string
 	week *string
+	type_ *string
 }
 
 // Any day of the week to show (YYYY-MM-DD); the first bookable week when left out
@@ -36,12 +37,18 @@ func (r MeetingAPIGetMeetingByTokenRequest) Week(week string) MeetingAPIGetMeeti
 	return r
 }
 
+// Id of the meeting type to show behind a personal link; the first one it offers when left out
+func (r MeetingAPIGetMeetingByTokenRequest) Type_(type_ string) MeetingAPIGetMeetingByTokenRequest {
+	r.type_ = &type_
+	return r
+}
+
 func (r MeetingAPIGetMeetingByTokenRequest) Execute() (*MeetingBookingPage, *http.Response, error) {
 	return r.ApiService.GetMeetingByTokenExecute(r)
 }
 
 /*
-GetMeetingByToken The page behind a meeting invitation's link: the meeting, and the free times of one week at which every attendee is free, or the booked time; public, the token in the path is the credential
+GetMeetingByToken The page behind a meeting link, an invitation's or a staff member's personal one: the meeting, and the free times of one week at which every attendee is free, or the booked time; public: the token of an invitation is the credential, the address of a personal link is no secret
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param token
@@ -79,6 +86,9 @@ func (a *MeetingAPIService) GetMeetingByTokenExecute(r MeetingAPIGetMeetingByTok
 
 	if r.week != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "week", r.week, "form", "")
+	}
+	if r.type_ != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "type", r.type_, "form", "")
 	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
@@ -150,6 +160,7 @@ type MeetingAPIPostMeetingByTokenRequest struct {
 	name *string
 	start *string
 	note *string
+	typeId *string
 }
 
 // Address the calendar invitation is sent to
@@ -176,12 +187,18 @@ func (r MeetingAPIPostMeetingByTokenRequest) Note(note string) MeetingAPIPostMee
 	return r
 }
 
-func (r MeetingAPIPostMeetingByTokenRequest) Execute() (*http.Response, error) {
+// Id of the meeting type to book, for a personal link alone
+func (r MeetingAPIPostMeetingByTokenRequest) TypeId(typeId string) MeetingAPIPostMeetingByTokenRequest {
+	r.typeId = &typeId
+	return r
+}
+
+func (r MeetingAPIPostMeetingByTokenRequest) Execute() (*MeetingPersonalBooked, *http.Response, error) {
 	return r.ApiService.PostMeetingByTokenExecute(r)
 }
 
 /*
-PostMeetingByToken Book one of the free times of a meeting invitation: the meeting is written into the host's calendar, which invites everyone; 409 when the time was just taken
+PostMeetingByToken Book one of the free times of a meeting link: the meeting is written into the host's calendar, which invites everyone; 409 when the time was just taken. A personal link answers with the link of the booked meeting
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param token
@@ -196,16 +213,18 @@ func (a *MeetingAPIService) PostMeetingByToken(ctx context.Context, token string
 }
 
 // Execute executes the request
-func (a *MeetingAPIService) PostMeetingByTokenExecute(r MeetingAPIPostMeetingByTokenRequest) (*http.Response, error) {
+//  @return MeetingPersonalBooked
+func (a *MeetingAPIService) PostMeetingByTokenExecute(r MeetingAPIPostMeetingByTokenRequest) (*MeetingPersonalBooked, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
 		localVarPostBody     interface{}
 		formFiles            []formFile
+		localVarReturnValue  *MeetingPersonalBooked
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "MeetingAPIService.PostMeetingByToken")
 	if err != nil {
-		return nil, &GenericOpenAPIError{error: err.Error()}
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
 	localVarPath := localBasePath + "/meeting/{token}"
@@ -215,28 +234,28 @@ func (a *MeetingAPIService) PostMeetingByTokenExecute(r MeetingAPIPostMeetingByT
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 	if r.email == nil {
-		return nil, reportError("email is required and must be specified")
+		return localVarReturnValue, nil, reportError("email is required and must be specified")
 	}
 	if strlen(*r.email) < 1 {
-		return nil, reportError("email must have at least 1 elements")
+		return localVarReturnValue, nil, reportError("email must have at least 1 elements")
 	}
 	if strlen(*r.email) > 254 {
-		return nil, reportError("email must have less than 254 elements")
+		return localVarReturnValue, nil, reportError("email must have less than 254 elements")
 	}
 	if r.name == nil {
-		return nil, reportError("name is required and must be specified")
+		return localVarReturnValue, nil, reportError("name is required and must be specified")
 	}
 	if strlen(*r.name) < 1 {
-		return nil, reportError("name must have at least 1 elements")
+		return localVarReturnValue, nil, reportError("name must have at least 1 elements")
 	}
 	if strlen(*r.name) > 120 {
-		return nil, reportError("name must have less than 120 elements")
+		return localVarReturnValue, nil, reportError("name must have less than 120 elements")
 	}
 	if r.start == nil {
-		return nil, reportError("start is required and must be specified")
+		return localVarReturnValue, nil, reportError("start is required and must be specified")
 	}
 	if strlen(*r.start) < 1 {
-		return nil, reportError("start must have at least 1 elements")
+		return localVarReturnValue, nil, reportError("start must have at least 1 elements")
 	}
 
 	// to determine the Content-Type header
@@ -262,21 +281,24 @@ func (a *MeetingAPIService) PostMeetingByTokenExecute(r MeetingAPIPostMeetingByT
 		parameterAddToHeaderOrQuery(localVarFormParams, "note", r.note, "", "")
 	}
 	parameterAddToHeaderOrQuery(localVarFormParams, "start", r.start, "", "")
+	if r.typeId != nil {
+		parameterAddToHeaderOrQuery(localVarFormParams, "typeId", r.typeId, "", "")
+	}
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
-		return nil, err
+		return localVarReturnValue, nil, err
 	}
 
 	localVarHTTPResponse, err := a.client.callAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
-		return localVarHTTPResponse, err
+		return localVarReturnValue, localVarHTTPResponse, err
 	}
 
 	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
 	localVarHTTPResponse.Body.Close()
 	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
 	if err != nil {
-		return localVarHTTPResponse, err
+		return localVarReturnValue, localVarHTTPResponse, err
 	}
 
 	if localVarHTTPResponse.StatusCode >= 300 {
@@ -288,14 +310,23 @@ func (a *MeetingAPIService) PostMeetingByTokenExecute(r MeetingAPIPostMeetingByT
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
-				return localVarHTTPResponse, newErr
+				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
 					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
 					newErr.model = v
-		return localVarHTTPResponse, newErr
+		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
 
-	return localVarHTTPResponse, nil
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
 type MeetingAPIPostMeetingCancelRequest struct {

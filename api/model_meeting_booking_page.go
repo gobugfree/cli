@@ -27,9 +27,10 @@ type MeetingBookingPage struct {
 	Meeting string `json:"meeting"`
 	Minutes int32 `json:"minutes"`
 	Online bool `json:"online"`
-	Organization string `json:"organization"`
+	Organization *string `json:"organization,omitempty"`
 	Status string `json:"status"`
 	TimeZone string `json:"timeZone"`
+	Types []MeetingChoice `json:"types,omitempty"`
 	Week *string `json:"week,omitempty"`
 	With []string `json:"with"`
 	AdditionalProperties map[string]interface{}
@@ -41,12 +42,11 @@ type _MeetingBookingPage MeetingBookingPage
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewMeetingBookingPage(meeting string, minutes int32, online bool, organization string, status string, timeZone string, with []string) *MeetingBookingPage {
+func NewMeetingBookingPage(meeting string, minutes int32, online bool, status string, timeZone string, with []string) *MeetingBookingPage {
 	this := MeetingBookingPage{}
 	this.Meeting = meeting
 	this.Minutes = minutes
 	this.Online = online
-	this.Organization = organization
 	this.Status = status
 	this.TimeZone = timeZone
 	this.With = with
@@ -261,28 +261,36 @@ func (o *MeetingBookingPage) SetOnline(v bool) {
 	o.Online = v
 }
 
-// GetOrganization returns the Organization field value
+// GetOrganization returns the Organization field value if set, zero value otherwise.
 func (o *MeetingBookingPage) GetOrganization() string {
-	if o == nil {
+	if o == nil || IsNil(o.Organization) {
 		var ret string
 		return ret
 	}
-
-	return o.Organization
+	return *o.Organization
 }
 
-// GetOrganizationOk returns a tuple with the Organization field value
+// GetOrganizationOk returns a tuple with the Organization field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *MeetingBookingPage) GetOrganizationOk() (*string, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.Organization) {
 		return nil, false
 	}
-	return &o.Organization, true
+	return o.Organization, true
 }
 
-// SetOrganization sets field value
+// HasOrganization returns a boolean if a field has been set.
+func (o *MeetingBookingPage) HasOrganization() bool {
+	if o != nil && !IsNil(o.Organization) {
+		return true
+	}
+
+	return false
+}
+
+// SetOrganization gets a reference to the given string and assigns it to the Organization field.
 func (o *MeetingBookingPage) SetOrganization(v string) {
-	o.Organization = v
+	o.Organization = &v
 }
 
 // GetStatus returns the Status field value
@@ -331,6 +339,38 @@ func (o *MeetingBookingPage) GetTimeZoneOk() (*string, bool) {
 // SetTimeZone sets field value
 func (o *MeetingBookingPage) SetTimeZone(v string) {
 	o.TimeZone = v
+}
+
+// GetTypes returns the Types field value if set, zero value otherwise.
+func (o *MeetingBookingPage) GetTypes() []MeetingChoice {
+	if o == nil || IsNil(o.Types) {
+		var ret []MeetingChoice
+		return ret
+	}
+	return o.Types
+}
+
+// GetTypesOk returns a tuple with the Types field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *MeetingBookingPage) GetTypesOk() ([]MeetingChoice, bool) {
+	if o == nil || IsNil(o.Types) {
+		return nil, false
+	}
+	return o.Types, true
+}
+
+// HasTypes returns a boolean if a field has been set.
+func (o *MeetingBookingPage) HasTypes() bool {
+	if o != nil && !IsNil(o.Types) {
+		return true
+	}
+
+	return false
+}
+
+// SetTypes gets a reference to the given []MeetingChoice and assigns it to the Types field.
+func (o *MeetingBookingPage) SetTypes(v []MeetingChoice) {
+	o.Types = v
 }
 
 // GetWeek returns the Week field value if set, zero value otherwise.
@@ -414,9 +454,14 @@ func (o MeetingBookingPage) ToMap() (map[string]interface{}, error) {
 	toSerialize["meeting"] = o.Meeting
 	toSerialize["minutes"] = o.Minutes
 	toSerialize["online"] = o.Online
-	toSerialize["organization"] = o.Organization
+	if !IsNil(o.Organization) {
+		toSerialize["organization"] = o.Organization
+	}
 	toSerialize["status"] = o.Status
 	toSerialize["timeZone"] = o.TimeZone
+	if !IsNil(o.Types) {
+		toSerialize["types"] = o.Types
+	}
 	if !IsNil(o.Week) {
 		toSerialize["week"] = o.Week
 	}
@@ -437,7 +482,6 @@ func (o *MeetingBookingPage) UnmarshalJSON(data []byte) (err error) {
 		"meeting",
 		"minutes",
 		"online",
-		"organization",
 		"status",
 		"timeZone",
 		"with",
@@ -480,6 +524,7 @@ func (o *MeetingBookingPage) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "organization")
 		delete(additionalProperties, "status")
 		delete(additionalProperties, "timeZone")
+		delete(additionalProperties, "types")
 		delete(additionalProperties, "week")
 		delete(additionalProperties, "with")
 		o.AdditionalProperties = additionalProperties

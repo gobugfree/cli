@@ -1792,6 +1792,15 @@ paths:
         schema:
           type: string
         style: form
+      - description: Id of the meeting type to show behind a personal link; the first
+          one it offers when left out
+        explode: true
+        in: query
+        name: type
+        required: false
+        schema:
+          type: string
+        style: form
       responses:
         "200":
           content:
@@ -1805,9 +1814,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/Error"
           description: Error
-      summary: "The page behind a meeting invitation's link: the meeting, and the\
-        \ free times of one week at which every attendee is free, or the booked time;\
-        \ public, the token in the path is the credential"
+      summary: "The page behind a meeting link, an invitation's or a staff member's\
+        \ personal one: the meeting, and the free times of one week at which every\
+        \ attendee is free, or the booked time; public: the token of an invitation\
+        \ is the credential, the address of a personal link is no secret"
       tags:
       - meeting
     post:
@@ -1827,17 +1837,28 @@ paths:
               $ref: "#/components/schemas/postMeetingByToken_request"
         required: true
       responses:
-        "200":
-          description: "JSON when the request accepts application/json, HTML otherwise."
+        "201":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MeetingPersonalBooked"
+          description: The link of the meeting booked with a personal link
+        "202":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MeetingPersonalBooked"
+          description: The link of a meeting booked with a personal link that the
+            calendar has not confirmed yet
         default:
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/Error"
           description: Error
-      summary: "Book one of the free times of a meeting invitation: the meeting is\
-        \ written into the host's calendar, which invites everyone; 409 when the time\
-        \ was just taken"
+      summary: "Book one of the free times of a meeting link: the meeting is written\
+        \ into the host's calendar, which invites everyone; 409 when the time was\
+        \ just taken. A personal link answers with the link of the booked meeting"
       tags:
       - meeting
   /meeting/{token}/cancel:
@@ -5631,6 +5652,13 @@ components:
         organization: organization
         status: status
         timeZone: timeZone
+        types:
+        - id: 6
+          minutes: 1
+          name: name
+        - id: 6
+          minutes: 1
+          name: name
         week: week
         with:
         - with
@@ -5659,6 +5687,11 @@ components:
           type: string
         timeZone:
           type: string
+        types:
+          items:
+            $ref: "#/components/schemas/MeetingChoice"
+          type: array
+          default: null
         week:
           type: string
         with:
@@ -5670,10 +5703,25 @@ components:
       - meeting
       - minutes
       - online
-      - organization
       - status
       - timeZone
       - with
+    MeetingChoice:
+      example:
+        id: 6
+        minutes: 1
+        name: name
+      properties:
+        id:
+          type: integer
+        minutes:
+          type: integer
+        name:
+          type: string
+      required:
+      - id
+      - minutes
+      - name
     MeetingDay:
       example:
         date: date
@@ -5692,6 +5740,14 @@ components:
       required:
       - date
       - slots
+    MeetingPersonalBooked:
+      example:
+        link: link
+      properties:
+        link:
+          type: string
+      required:
+      - link
     MessageEmailPreference:
       example:
         audience: audience
@@ -7743,6 +7799,9 @@ components:
           description: "The picked start time, one of the free times of the page (RFC\
             \ 3339)"
           minLength: 1
+          type: string
+        typeId:
+          description: "Id of the meeting type to book, for a personal link alone"
           type: string
       required:
       - email
