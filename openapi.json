@@ -5849,7 +5849,7 @@
             }
           },
           {
-            "description": "Any day of the week to show (YYYY-MM-DD); the first bookable week when left out",
+            "description": "Any day of the week to show (YYYY-MM-DD); the first week with a free time when left out",
             "in": "query",
             "name": "week",
             "schema": {

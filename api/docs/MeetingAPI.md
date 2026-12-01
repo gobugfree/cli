@@ -30,7 +30,7 @@ import (
 
 func main() {
 	token := "token_example" // string | 
-	week := "week_example" // string | Any day of the week to show (YYYY-MM-DD); the first bookable week when left out (optional)
+	week := "week_example" // string | Any day of the week to show (YYYY-MM-DD); the first week with a free time when left out (optional)
 	type_ := "type__example" // string | Id of the meeting type to show behind a personal link; the first one it offers when left out (optional)
 
 	configuration := openapiclient.NewConfiguration()
@@ -61,7 +61,7 @@ Other parameters are passed through a pointer to a apiGetMeetingByTokenRequest s
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
- **week** | **string** | Any day of the week to show (YYYY-MM-DD); the first bookable week when left out | 
+ **week** | **string** | Any day of the week to show (YYYY-MM-DD); the first week with a free time when left out | 
  **type_** | **string** | Id of the meeting type to show behind a personal link; the first one it offers when left out | 
 
 ### Return type

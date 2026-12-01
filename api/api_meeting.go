@@ -31,7 +31,7 @@ type MeetingAPIGetMeetingByTokenRequest struct {
 	type_ *string
 }
 
-// Any day of the week to show (YYYY-MM-DD); the first bookable week when left out
+// Any day of the week to show (YYYY-MM-DD); the first week with a free time when left out
 func (r MeetingAPIGetMeetingByTokenRequest) Week(week string) MeetingAPIGetMeetingByTokenRequest {
 	r.week = &week
 	return r
