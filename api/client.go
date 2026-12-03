@@ -103,6 +103,8 @@ type APIClient struct {
 
 	SettingsAPI *SettingsAPIService
 
+	UploadAPI *UploadAPIService
+
 	VerificationAPI *VerificationAPIService
 }
 
@@ -149,6 +151,7 @@ func NewAPIClient(cfg *Configuration) *APIClient {
 	c.RetestsAPI = (*RetestsAPIService)(&c.common)
 	c.SearchAPI = (*SearchAPIService)(&c.common)
 	c.SettingsAPI = (*SettingsAPIService)(&c.common)
+	c.UploadAPI = (*UploadAPIService)(&c.common)
 	c.VerificationAPI = (*VerificationAPIService)(&c.common)
 
 	return c

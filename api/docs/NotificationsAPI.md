@@ -206,7 +206,7 @@ Other parameters are passed through a pointer to a apiGetNotificationsPreference
 
 ## PostNotificationsPreferences
 
-> PostNotificationsPreferences(ctx).DeliverableReleased(deliverableReleased).EngagementRulesChanged(engagementRulesChanged).EngagementStatusChanged(engagementStatusChanged).OrgReportAwaitingFeedback(orgReportAwaitingFeedback).OrgReportCommentAdded(orgReportCommentAdded).OrgReportStatusChanged(orgReportStatusChanged).OrgReportSubmitted(orgReportSubmitted).OrganizationJoinDecided(organizationJoinDecided).OrganizationJoinRequested(organizationJoinRequested).ReportCommentAdded(reportCommentAdded).ReportInfoRequested(reportInfoRequested).ReportStatusChanged(reportStatusChanged).ScanReportPublished(scanReportPublished).VersionDecided(versionDecided).Execute()
+> PostNotificationsPreferences(ctx).DeliverableReleased(deliverableReleased).EngagementRulesChanged(engagementRulesChanged).EngagementStatusChanged(engagementStatusChanged).OrgReportAwaitingFeedback(orgReportAwaitingFeedback).OrgReportCommentAdded(orgReportCommentAdded).OrgReportStatusChanged(orgReportStatusChanged).OrgReportSubmitted(orgReportSubmitted).OrganizationJoinDecided(organizationJoinDecided).OrganizationJoinRequested(organizationJoinRequested).ReportCommentAdded(reportCommentAdded).ReportInfoRequested(reportInfoRequested).ReportStatusChanged(reportStatusChanged).ScanReportPublished(scanReportPublished).UploadLinkReceived(uploadLinkReceived).VersionDecided(versionDecided).Execute()
 
 Switch the user's email notifications per kind
 
@@ -236,11 +236,12 @@ func main() {
 	reportInfoRequested := "reportInfoRequested_example" // string | Send \\\"on\\\" for email on information requests, omit to switch it off (optional)
 	reportStatusChanged := "reportStatusChanged_example" // string | Send \\\"on\\\" for email on report status changes, omit to switch it off (optional)
 	scanReportPublished := "scanReportPublished_example" // string | Organization members: send \\\"on\\\" for email on new scan reports, omit to switch it off (optional)
+	uploadLinkReceived := "uploadLinkReceived_example" // string | Organization members: send \\\"on\\\" for email on files that arrive through your upload links, omit to switch it off (optional)
 	versionDecided := "versionDecided_example" // string | Send \\\"on\\\" for email on content review decisions (a program, the organization profile, an asset), omit to switch it off (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	r, err := apiClient.NotificationsAPI.PostNotificationsPreferences(context.Background()).DeliverableReleased(deliverableReleased).EngagementRulesChanged(engagementRulesChanged).EngagementStatusChanged(engagementStatusChanged).OrgReportAwaitingFeedback(orgReportAwaitingFeedback).OrgReportCommentAdded(orgReportCommentAdded).OrgReportStatusChanged(orgReportStatusChanged).OrgReportSubmitted(orgReportSubmitted).OrganizationJoinDecided(organizationJoinDecided).OrganizationJoinRequested(organizationJoinRequested).ReportCommentAdded(reportCommentAdded).ReportInfoRequested(reportInfoRequested).ReportStatusChanged(reportStatusChanged).ScanReportPublished(scanReportPublished).VersionDecided(versionDecided).Execute()
+	r, err := apiClient.NotificationsAPI.PostNotificationsPreferences(context.Background()).DeliverableReleased(deliverableReleased).EngagementRulesChanged(engagementRulesChanged).EngagementStatusChanged(engagementStatusChanged).OrgReportAwaitingFeedback(orgReportAwaitingFeedback).OrgReportCommentAdded(orgReportCommentAdded).OrgReportStatusChanged(orgReportStatusChanged).OrgReportSubmitted(orgReportSubmitted).OrganizationJoinDecided(organizationJoinDecided).OrganizationJoinRequested(organizationJoinRequested).ReportCommentAdded(reportCommentAdded).ReportInfoRequested(reportInfoRequested).ReportStatusChanged(reportStatusChanged).ScanReportPublished(scanReportPublished).UploadLinkReceived(uploadLinkReceived).VersionDecided(versionDecided).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `NotificationsAPI.PostNotificationsPreferences``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -272,6 +273,7 @@ Name | Type | Description  | Notes
  **reportInfoRequested** | **string** | Send \\\&quot;on\\\&quot; for email on information requests, omit to switch it off | 
  **reportStatusChanged** | **string** | Send \\\&quot;on\\\&quot; for email on report status changes, omit to switch it off | 
  **scanReportPublished** | **string** | Organization members: send \\\&quot;on\\\&quot; for email on new scan reports, omit to switch it off | 
+ **uploadLinkReceived** | **string** | Organization members: send \\\&quot;on\\\&quot; for email on files that arrive through your upload links, omit to switch it off | 
  **versionDecided** | **string** | Send \\\&quot;on\\\&quot; for email on content review decisions (a program, the organization profile, an asset), omit to switch it off | 
 
 ### Return type

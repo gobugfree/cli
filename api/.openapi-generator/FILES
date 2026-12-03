@@ -27,6 +27,7 @@ api_researchers.go
 api_retests.go
 api_search.go
 api_settings.go
+api_upload.go
 api_verification.go
 client.go
 configuration.go
@@ -41,6 +42,8 @@ docs/DocsAPI.md
 docs/DocumentDeliverable.md
 docs/DocumentDeliverableFindings.md
 docs/DocumentDeliverables.md
+docs/DocumentPublicUploadLink.md
+docs/DocumentReceived.md
 docs/DocumentStatementState.md
 docs/DomainConfirmationAPI.md
 docs/EmbedAPI.md
@@ -138,6 +141,7 @@ docs/SearchAPI.md
 docs/SearchResult.md
 docs/SearchResultList.md
 docs/SettingsAPI.md
+docs/UploadAPI.md
 docs/UserCertification.md
 docs/UserCertificationList.md
 docs/UserOnboarding.md
@@ -159,6 +163,8 @@ model_badge_catalog_item_list.go
 model_document_deliverable.go
 model_document_deliverable_findings.go
 model_document_deliverables.go
+model_document_public_upload_link.go
+model_document_received.go
 model_document_statement_state.go
 model_engagement_badge.go
 model_engagement_cvss_band.go

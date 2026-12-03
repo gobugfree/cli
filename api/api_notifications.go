@@ -359,6 +359,7 @@ type NotificationsAPIPostNotificationsPreferencesRequest struct {
 	reportInfoRequested *string
 	reportStatusChanged *string
 	scanReportPublished *string
+	uploadLinkReceived *string
 	versionDecided *string
 }
 
@@ -437,6 +438,12 @@ func (r NotificationsAPIPostNotificationsPreferencesRequest) ReportStatusChanged
 // Organization members: send \\\&quot;on\\\&quot; for email on new scan reports, omit to switch it off
 func (r NotificationsAPIPostNotificationsPreferencesRequest) ScanReportPublished(scanReportPublished string) NotificationsAPIPostNotificationsPreferencesRequest {
 	r.scanReportPublished = &scanReportPublished
+	return r
+}
+
+// Organization members: send \\\&quot;on\\\&quot; for email on files that arrive through your upload links, omit to switch it off
+func (r NotificationsAPIPostNotificationsPreferencesRequest) UploadLinkReceived(uploadLinkReceived string) NotificationsAPIPostNotificationsPreferencesRequest {
+	r.uploadLinkReceived = &uploadLinkReceived
 	return r
 }
 
@@ -537,6 +544,9 @@ func (a *NotificationsAPIService) PostNotificationsPreferencesExecute(r Notifica
 	}
 	if r.scanReportPublished != nil {
 		parameterAddToHeaderOrQuery(localVarFormParams, "scan_report_published", r.scanReportPublished, "", "")
+	}
+	if r.uploadLinkReceived != nil {
+		parameterAddToHeaderOrQuery(localVarFormParams, "upload_link_received", r.uploadLinkReceived, "", "")
 	}
 	if r.versionDecided != nil {
 		parameterAddToHeaderOrQuery(localVarFormParams, "version_decided", r.versionDecided, "", "")

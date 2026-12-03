@@ -204,6 +204,8 @@ Class | Method | HTTP request | Description
 *SettingsAPI* | [**PostSettingsSecurityActions**](docs/SettingsAPI.md#postsettingssecurityactions) | **Post** /settings/security/actions | Start a sign-in method action in Keycloak (add a passkey, set up recovery codes, change the password, link Microsoft, remove a method) and send the browser there; browser sessions only, a JSON client gets 400
 *SettingsAPI* | [**PostSettingsSkills**](docs/SettingsAPI.md#postsettingsskills) | **Post** /settings/skills | Add a skill from the shared taxonomy, or change its level
 *SettingsAPI* | [**PostSettingsSkillsDelete**](docs/SettingsAPI.md#postsettingsskillsdelete) | **Post** /settings/skills/{id}/delete | Remove an own skill
+*UploadAPI* | [**GetUploadByToken**](docs/UploadAPI.md#getuploadbytoken) | **Get** /upload/{token} | The page behind an upload link: the organization the files go to, the link&#39;s label, and until when it takes files; public: the token is the credential
+*UploadAPI* | [**PostUploadByToken**](docs/UploadAPI.md#postuploadbytoken) | **Post** /upload/{token} | Upload one file through an upload link (multipart: the file as &#39;file&#39; and an optional &#39;summary&#39;); public: the token is the credential. 429 with Retry-After while the server takes another large upload
 *VerificationAPI* | [**GetVerification**](docs/VerificationAPI.md#getverification) | **Get** /verification | The researcher&#39;s verification level, latest attempt, and available methods
 *VerificationAPI* | [**PostVerificationBackgroundCheck**](docs/VerificationAPI.md#postverificationbackgroundcheck) | **Post** /verification/background-check | Request a background check; you will be contacted for the manual review
 *VerificationAPI* | [**PostVerificationBackgroundCheckCancel**](docs/VerificationAPI.md#postverificationbackgroundcheckcancel) | **Post** /verification/background-check/cancel | Cancel a requested background check
@@ -218,6 +220,8 @@ Class | Method | HTTP request | Description
  - [DocumentDeliverable](docs/DocumentDeliverable.md)
  - [DocumentDeliverableFindings](docs/DocumentDeliverableFindings.md)
  - [DocumentDeliverables](docs/DocumentDeliverables.md)
+ - [DocumentPublicUploadLink](docs/DocumentPublicUploadLink.md)
+ - [DocumentReceived](docs/DocumentReceived.md)
  - [DocumentStatementState](docs/DocumentStatementState.md)
  - [EngagementBadge](docs/EngagementBadge.md)
  - [EngagementCVSSBand](docs/EngagementCVSSBand.md)

@@ -179,6 +179,49 @@
         ],
         "type": "object"
       },
+      "DocumentPublicUploadLink": {
+        "properties": {
+          "expires": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "maxSize": {
+            "type": "integer"
+          },
+          "organization": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "organization",
+          "label",
+          "expires",
+          "maxSize"
+        ],
+        "type": "object"
+      },
+      "DocumentReceived": {
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "scanStatus": {
+            "type": "string"
+          },
+          "size": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "name",
+          "size",
+          "scanStatus"
+        ],
+        "type": "object"
+      },
       "DocumentStatementState": {
         "properties": {
           "closing": {
@@ -6190,6 +6233,13 @@
                     ],
                     "type": "string"
                   },
+                  "upload_link_received": {
+                    "description": "Organization members: send \"on\" for email on files that arrive through your upload links, omit to switch it off",
+                    "enum": [
+                      "on"
+                    ],
+                    "type": "string"
+                  },
                   "version_decided": {
                     "description": "Send \"on\" for email on content review decisions (a program, the organization profile, an asset), omit to switch it off",
                     "enum": [
@@ -9629,6 +9679,106 @@
         "summary": "Remove an own skill",
         "tags": [
           "settings"
+        ]
+      }
+    },
+    "/upload/{token}": {
+      "get": {
+        "operationId": "getUploadByToken",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DocumentPublicUploadLink"
+                }
+              }
+            },
+            "description": "The organization, the label, the expiry, and the largest file in bytes"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "The page behind an upload link: the organization the files go to, the link's label, and until when it takes files; public: the token is the credential",
+        "tags": [
+          "upload"
+        ]
+      },
+      "post": {
+        "operationId": "postUploadByToken",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "properties": {
+                  "file": {
+                    "format": "binary",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "file"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "description": "The file, up to 90 MB",
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DocumentReceived"
+                }
+              }
+            },
+            "description": "The stored file"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "Upload one file through an upload link (multipart: the file as 'file' and an optional 'summary'); public: the token is the credential. 429 with Retry-After while the server takes another large upload",
+        "tags": [
+          "upload"
         ]
       }
     },

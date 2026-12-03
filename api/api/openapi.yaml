@@ -3961,6 +3961,71 @@ paths:
       summary: Remove an own skill
       tags:
       - settings
+  /upload/{token}:
+    get:
+      operationId: getUploadByToken
+      parameters:
+      - explode: false
+        in: path
+        name: token
+        required: true
+        schema:
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DocumentPublicUploadLink"
+          description: "The organization, the label, the expiry, and the largest file\
+            \ in bytes"
+        default:
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+          description: Error
+      summary: "The page behind an upload link: the organization the files go to,\
+        \ the link's label, and until when it takes files; public: the token is the\
+        \ credential"
+      tags:
+      - upload
+    post:
+      operationId: postUploadByToken
+      parameters:
+      - explode: false
+        in: path
+        name: token
+        required: true
+        schema:
+          type: string
+        style: simple
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              $ref: "#/components/schemas/postTesterDeliverableFile_request"
+        description: "The file, up to 90 MB"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DocumentReceived"
+          description: The stored file
+        default:
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+          description: Error
+      summary: "Upload one file through an upload link (multipart: the file as 'file'\
+        \ and an optional 'summary'); public: the token is the credential. 429 with\
+        \ Retry-After while the server takes another large upload"
+      tags:
+      - upload
   /verification:
     get:
       operationId: getVerification
@@ -4230,6 +4295,43 @@ components:
       - engagement
       - files
       - statement
+    DocumentPublicUploadLink:
+      example:
+        expires: 2000-01-23T04:56:07.000+00:00
+        label: label
+        maxSize: 0
+        organization: organization
+      properties:
+        expires:
+          format: date-time
+          type: string
+        label:
+          type: string
+        maxSize:
+          type: integer
+        organization:
+          type: string
+      required:
+      - expires
+      - label
+      - maxSize
+      - organization
+    DocumentReceived:
+      example:
+        name: name
+        scanStatus: scanStatus
+        size: 0
+      properties:
+        name:
+          type: string
+        scanStatus:
+          type: string
+        size:
+          type: integer
+      required:
+      - name
+      - scanStatus
+      - size
     DocumentStatementState:
       example:
         closing: closing
@@ -7884,6 +7986,12 @@ components:
         scan_report_published:
           description: "Organization members: send \"on\" for email on new scan reports,\
             \ omit to switch it off"
+          enum:
+          - "on"
+          type: string
+        upload_link_received:
+          description: "Organization members: send \"on\" for email on files that\
+            \ arrive through your upload links, omit to switch it off"
           enum:
           - "on"
           type: string
