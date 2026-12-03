@@ -150,7 +150,7 @@ func (r UploadAPIPostUploadByTokenRequest) Execute() (*DocumentReceived, *http.R
 }
 
 /*
-PostUploadByToken Upload one file through an upload link (multipart: the file as 'file' and an optional 'summary'); public: the token is the credential. 429 with Retry-After while the server takes another large upload
+PostUploadByToken Upload one file through an upload link (multipart: the file as 'file' and an optional 'summary'); public: the token is the credential
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param token

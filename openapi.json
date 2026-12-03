@@ -9751,7 +9751,7 @@
               }
             }
           },
-          "description": "The file, up to 90 MB",
+          "description": "The file, up to 20 MB",
           "required": true
         },
         "responses": {
@@ -9776,7 +9776,7 @@
             "description": "Error"
           }
         },
-        "summary": "Upload one file through an upload link (multipart: the file as 'file' and an optional 'summary'); public: the token is the credential. 429 with Retry-After while the server takes another large upload",
+        "summary": "Upload one file through an upload link (multipart: the file as 'file' and an optional 'summary'); public: the token is the credential",
         "tags": [
           "upload"
         ]

@@ -5,7 +5,7 @@ All URIs are relative to *https://app.gobugfree.com*
 Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**GetUploadByToken**](UploadAPI.md#GetUploadByToken) | **Get** /upload/{token} | The page behind an upload link: the organization the files go to, the link&#39;s label, and until when it takes files; public: the token is the credential
-[**PostUploadByToken**](UploadAPI.md#PostUploadByToken) | **Post** /upload/{token} | Upload one file through an upload link (multipart: the file as &#39;file&#39; and an optional &#39;summary&#39;); public: the token is the credential. 429 with Retry-After while the server takes another large upload
+[**PostUploadByToken**](UploadAPI.md#PostUploadByToken) | **Post** /upload/{token} | Upload one file through an upload link (multipart: the file as &#39;file&#39; and an optional &#39;summary&#39;); public: the token is the credential
 
 
 
@@ -81,7 +81,7 @@ Name | Type | Description  | Notes
 
 > DocumentReceived PostUploadByToken(ctx, token).File(file).Execute()
 
-Upload one file through an upload link (multipart: the file as 'file' and an optional 'summary'); public: the token is the credential. 429 with Retry-After while the server takes another large upload
+Upload one file through an upload link (multipart: the file as 'file' and an optional 'summary'); public: the token is the credential
 
 ### Example
 

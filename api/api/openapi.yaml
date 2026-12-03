@@ -4006,7 +4006,7 @@ paths:
           multipart/form-data:
             schema:
               $ref: "#/components/schemas/postTesterDeliverableFile_request"
-        description: "The file, up to 90 MB"
+        description: "The file, up to 20 MB"
         required: true
       responses:
         "200":
@@ -4022,8 +4022,7 @@ paths:
                 $ref: "#/components/schemas/Error"
           description: Error
       summary: "Upload one file through an upload link (multipart: the file as 'file'\
-        \ and an optional 'summary'); public: the token is the credential. 429 with\
-        \ Retry-After while the server takes another large upload"
+        \ and an optional 'summary'); public: the token is the credential"
       tags:
       - upload
   /verification:
