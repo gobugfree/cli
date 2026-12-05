@@ -7,6 +7,7 @@ Method | HTTP request | Description
 [**GetSettings**](SettingsAPI.md#GetSettings) | **Get** /settings | Own researcher profile and visibility settings, with the caller&#39;s numeric userId
 [**GetSettingsSecurity**](SettingsAPI.md#GetSettingsSecurity) | **Get** /settings/security | Own sign-in methods as Keycloak holds them (password, passkeys, security keys, authenticator app, recovery codes) and the linked external accounts; never a secret
 [**GetSettingsSkills**](SettingsAPI.md#GetSettingsSkills) | **Get** /settings/skills | Own skills with their levels
+[**PostSettingsDeletionRequest**](SettingsAPI.md#PostSettingsDeletionRequest) | **Post** /settings/deletion-request | Ask the GObugfree team to delete the own account, which takes up to 3 business days; browser sessions only, a JSON client gets 400
 [**PostSettingsLanguage**](SettingsAPI.md#PostSettingsLanguage) | **Post** /settings/language | Switch the interface language
 [**PostSettingsPrivacy**](SettingsAPI.md#PostSettingsPrivacy) | **Post** /settings/privacy | Update the per-section public visibility
 [**PostSettingsProfile**](SettingsAPI.md#PostSettingsProfile) | **Post** /settings/profile | Update the researcher profile
@@ -171,6 +172,63 @@ This endpoint does not need any parameter.
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiGetSettingsSkillsRequest struct via the builder pattern
+
+
+### Return type
+
+ (empty response body)
+
+### Authorization
+
+[bearer](../README.md#bearer)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## PostSettingsDeletionRequest
+
+> PostSettingsDeletionRequest(ctx).Execute()
+
+Ask the GObugfree team to delete the own account, which takes up to 3 business days; browser sessions only, a JSON client gets 400
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/gobugfree/cli/v3/api"
+)
+
+func main() {
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	r, err := apiClient.SettingsAPI.PostSettingsDeletionRequest(context.Background()).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `SettingsAPI.PostSettingsDeletionRequest``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+}
+```
+
+### Path Parameters
+
+This endpoint does not need any parameter.
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiPostSettingsDeletionRequestRequest struct via the builder pattern
 
 
 ### Return type

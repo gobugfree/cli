@@ -198,6 +198,7 @@ Class | Method | HTTP request | Description
 *SettingsAPI* | [**GetSettings**](docs/SettingsAPI.md#getsettings) | **Get** /settings | Own researcher profile and visibility settings, with the caller&#39;s numeric userId
 *SettingsAPI* | [**GetSettingsSecurity**](docs/SettingsAPI.md#getsettingssecurity) | **Get** /settings/security | Own sign-in methods as Keycloak holds them (password, passkeys, security keys, authenticator app, recovery codes) and the linked external accounts; never a secret
 *SettingsAPI* | [**GetSettingsSkills**](docs/SettingsAPI.md#getsettingsskills) | **Get** /settings/skills | Own skills with their levels
+*SettingsAPI* | [**PostSettingsDeletionRequest**](docs/SettingsAPI.md#postsettingsdeletionrequest) | **Post** /settings/deletion-request | Ask the GObugfree team to delete the own account, which takes up to 3 business days; browser sessions only, a JSON client gets 400
 *SettingsAPI* | [**PostSettingsLanguage**](docs/SettingsAPI.md#postsettingslanguage) | **Post** /settings/language | Switch the interface language
 *SettingsAPI* | [**PostSettingsPrivacy**](docs/SettingsAPI.md#postsettingsprivacy) | **Post** /settings/privacy | Update the per-section public visibility
 *SettingsAPI* | [**PostSettingsProfile**](docs/SettingsAPI.md#postsettingsprofile) | **Post** /settings/profile | Update the researcher profile

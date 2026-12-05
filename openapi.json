@@ -9266,6 +9266,30 @@
         ]
       }
     },
+    "/settings/deletion-request": {
+      "post": {
+        "operationId": "postSettingsDeletionRequest",
+        "responses": {
+          "200": {
+            "description": "JSON when the request accepts application/json, HTML otherwise."
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "Ask the GObugfree team to delete the own account, which takes up to 3 business days; browser sessions only, a JSON client gets 400",
+        "tags": [
+          "settings"
+        ]
+      }
+    },
     "/settings/language": {
       "post": {
         "operationId": "postSettingsLanguage",
