@@ -193,7 +193,7 @@ func (r PayoutsAPIPostPayoutsMethodRequest) CompanyVatOrId(companyVatOrId string
 	return r
 }
 
-// IBAN; empty keeps the stored one
+// IBAN, or the account number of a country without IBANs; empty keeps the stored one
 func (r PayoutsAPIPostPayoutsMethodRequest) Iban(iban string) PayoutsAPIPostPayoutsMethodRequest {
 	r.iban = &iban
 	return r

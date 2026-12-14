@@ -96,7 +96,7 @@ func main() {
 	bankAddress := "bankAddress_example" // string | Address of the bank (optional)
 	companyName := "companyName_example" // string | Company name; required with the company address (optional)
 	companyVatOrId := "companyVatOrId_example" // string | VAT or company id; required with the company address (optional)
-	iban := "iban_example" // string | IBAN; empty keeps the stored one (optional)
+	iban := "iban_example" // string | IBAN, or the account number of a country without IBANs; empty keeps the stored one (optional)
 	useCompanyAddress := "useCompanyAddress_example" // string | Use the address as a company address, checkbox value 'on' (optional)
 
 	configuration := openapiclient.NewConfiguration()
@@ -130,7 +130,7 @@ Name | Type | Description  | Notes
  **bankAddress** | **string** | Address of the bank | 
  **companyName** | **string** | Company name; required with the company address | 
  **companyVatOrId** | **string** | VAT or company id; required with the company address | 
- **iban** | **string** | IBAN; empty keeps the stored one | 
+ **iban** | **string** | IBAN, or the account number of a country without IBANs; empty keeps the stored one | 
  **useCompanyAddress** | **string** | Use the address as a company address, checkbox value &#39;on&#39; | 
 
 ### Return type
