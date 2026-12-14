@@ -171,7 +171,7 @@ import (
 
 func main() {
 	hold := "hold_example" // string | Hold payouts, checkbox value 'on' (optional)
-	minAmount := "minAmount_example" // string | Minimum payout amount in whole CHF (optional)
+	minAmount := "minAmount_example" // string | With hold: pay out once the payable amount reaches this amount in whole CHF; empty holds every payout. Ignored without hold (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -195,7 +195,7 @@ Other parameters are passed through a pointer to a apiPostPayoutsPreferencesRequ
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **hold** | **string** | Hold payouts, checkbox value &#39;on&#39; | 
- **minAmount** | **string** | Minimum payout amount in whole CHF | 
+ **minAmount** | **string** | With hold: pay out once the payable amount reaches this amount in whole CHF; empty holds every payout. Ignored without hold | 
 
 ### Return type
 

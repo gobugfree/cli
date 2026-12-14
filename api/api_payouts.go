@@ -386,7 +386,7 @@ func (r PayoutsAPIPostPayoutsPreferencesRequest) Hold(hold string) PayoutsAPIPos
 	return r
 }
 
-// Minimum payout amount in whole CHF
+// With hold: pay out once the payable amount reaches this amount in whole CHF; empty holds every payout. Ignored without hold
 func (r PayoutsAPIPostPayoutsPreferencesRequest) MinAmount(minAmount string) PayoutsAPIPostPayoutsPreferencesRequest {
 	r.minAmount = &minAmount
 	return r

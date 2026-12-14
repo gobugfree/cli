@@ -8139,7 +8139,8 @@ components:
           description: "Hold payouts, checkbox value 'on'"
           type: string
         minAmount:
-          description: Minimum payout amount in whole CHF
+          description: "With hold: pay out once the payable amount reaches this amount\
+            \ in whole CHF; empty holds every payout. Ignored without hold"
           type: string
     postProfileCertifications_request:
       properties:
