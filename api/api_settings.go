@@ -884,7 +884,7 @@ func (r SettingsAPIPostSettingsSecurityActionsRequest) Execute() (*http.Response
 }
 
 /*
-PostSettingsSecurityActions Start a sign-in method action in Keycloak (add a passkey, set up recovery codes, change the password, link Microsoft, remove a method) and send the browser there; browser sessions only, a JSON client gets 400
+PostSettingsSecurityActions Start a sign-in method action in Keycloak (add a passkey, set up recovery codes, change the password, change the email, link Microsoft, remove a method) and send the browser there; browser sessions only, a JSON client gets 400
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return SettingsAPIPostSettingsSecurityActionsRequest

@@ -3915,8 +3915,8 @@ paths:
                 $ref: "#/components/schemas/Error"
           description: Error
       summary: "Start a sign-in method action in Keycloak (add a passkey, set up recovery\
-        \ codes, change the password, link Microsoft, remove a method) and send the\
-        \ browser there; browser sessions only, a JSON client gets 400"
+        \ codes, change the password, change the email, link Microsoft, remove a method)\
+        \ and send the browser there; browser sessions only, a JSON client gets 400"
       tags:
       - settings
   /settings/skills:
@@ -8359,6 +8359,7 @@ components:
           - set-up-authenticator
           - set-up-recovery-codes
           - change-password
+          - change-email
           - link-microsoft
           - remove-credential
           minLength: 1

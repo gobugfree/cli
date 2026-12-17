@@ -11,7 +11,7 @@ Method | HTTP request | Description
 [**PostSettingsLanguage**](SettingsAPI.md#PostSettingsLanguage) | **Post** /settings/language | Switch the interface language
 [**PostSettingsPrivacy**](SettingsAPI.md#PostSettingsPrivacy) | **Post** /settings/privacy | Update the per-section public visibility
 [**PostSettingsProfile**](SettingsAPI.md#PostSettingsProfile) | **Post** /settings/profile | Update the researcher profile
-[**PostSettingsSecurityActions**](SettingsAPI.md#PostSettingsSecurityActions) | **Post** /settings/security/actions | Start a sign-in method action in Keycloak (add a passkey, set up recovery codes, change the password, link Microsoft, remove a method) and send the browser there; browser sessions only, a JSON client gets 400
+[**PostSettingsSecurityActions**](SettingsAPI.md#PostSettingsSecurityActions) | **Post** /settings/security/actions | Start a sign-in method action in Keycloak (add a passkey, set up recovery codes, change the password, change the email, link Microsoft, remove a method) and send the browser there; browser sessions only, a JSON client gets 400
 [**PostSettingsSkills**](SettingsAPI.md#PostSettingsSkills) | **Post** /settings/skills | Add a skill from the shared taxonomy, or change its level
 [**PostSettingsSkillsDelete**](SettingsAPI.md#PostSettingsSkillsDelete) | **Post** /settings/skills/{id}/delete | Remove an own skill
 
@@ -461,7 +461,7 @@ Name | Type | Description  | Notes
 
 > PostSettingsSecurityActions(ctx).Action(action).CredentialId(credentialId).Execute()
 
-Start a sign-in method action in Keycloak (add a passkey, set up recovery codes, change the password, link Microsoft, remove a method) and send the browser there; browser sessions only, a JSON client gets 400
+Start a sign-in method action in Keycloak (add a passkey, set up recovery codes, change the password, change the email, link Microsoft, remove a method) and send the browser there; browser sessions only, a JSON client gets 400
 
 ### Example
 
