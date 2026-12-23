@@ -7644,6 +7644,19 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "description": "Inventory asset id: only reports whose scope selection belongs to it",
+            "explode": true,
+            "in": "query",
+            "name": "scope",
+            "schema": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "style": "form"
           }
         ],
         "responses": {
@@ -7873,6 +7886,19 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "description": "Inventory asset id: only reports whose scope selection belongs to it",
+            "explode": true,
+            "in": "query",
+            "name": "scope",
+            "schema": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "style": "form"
           },
           {
             "description": "Download format",

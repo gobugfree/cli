@@ -33,7 +33,7 @@ Method | HTTP request | Description
 
 ## GetReports
 
-> ReportMyReportList GetReports(ctx).Status(status).Severity(severity).Q(q).Range_(range_).From(from).To(to).Date(date).Urgent(urgent).Sort(sort).Dir(dir).Page(page).Size(size).Engagement(engagement).Execute()
+> ReportMyReportList GetReports(ctx).Status(status).Severity(severity).Q(q).Range_(range_).From(from).To(to).Date(date).Urgent(urgent).Sort(sort).Dir(dir).Page(page).Size(size).Engagement(engagement).Scope(scope).Execute()
 
 The researcher's own reports: filterable by status, engagement, severity, and search, sortable, paginated
 
@@ -63,10 +63,11 @@ func main() {
 	page := "page_example" // string | Page number, from 1 (optional)
 	size := "size_example" // string | Rows per page (optional)
 	engagement := "engagement_example" // string | Engagement as org_slug/engagement_slug (optional)
+	scope := []string{"Inner_example"} // []string | Inventory asset id: only reports whose scope selection belongs to it (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.ReportsAPI.GetReports(context.Background()).Status(status).Severity(severity).Q(q).Range_(range_).From(from).To(to).Date(date).Urgent(urgent).Sort(sort).Dir(dir).Page(page).Size(size).Engagement(engagement).Execute()
+	resp, r, err := apiClient.ReportsAPI.GetReports(context.Background()).Status(status).Severity(severity).Q(q).Range_(range_).From(from).To(to).Date(date).Urgent(urgent).Sort(sort).Dir(dir).Page(page).Size(size).Engagement(engagement).Scope(scope).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `ReportsAPI.GetReports``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -100,6 +101,7 @@ Name | Type | Description  | Notes
  **page** | **string** | Page number, from 1 | 
  **size** | **string** | Rows per page | 
  **engagement** | **string** | Engagement as org_slug/engagement_slug | 
+ **scope** | **[]string** | Inventory asset id: only reports whose scope selection belongs to it | 
 
 ### Return type
 
@@ -449,7 +451,7 @@ Name | Type | Description  | Notes
 
 ## GetReportsExport
 
-> GetReportsExport(ctx).Status(status).Severity(severity).Q(q).Range_(range_).From(from).To(to).Date(date).Urgent(urgent).Sort(sort).Dir(dir).Page(page).Size(size).Engagement(engagement).Format(format).Execute()
+> GetReportsExport(ctx).Status(status).Severity(severity).Q(q).Range_(range_).From(from).To(to).Date(date).Urgent(urgent).Sort(sort).Dir(dir).Page(page).Size(size).Engagement(engagement).Scope(scope).Format(format).Execute()
 
 Download the researcher's filtered reports as CSV or JSON (every page, at most 10000 rows)
 
@@ -479,11 +481,12 @@ func main() {
 	page := "page_example" // string | Page number, from 1 (optional)
 	size := "size_example" // string | Rows per page (optional)
 	engagement := "engagement_example" // string | Engagement as org_slug/engagement_slug (optional)
+	scope := []string{"Inner_example"} // []string | Inventory asset id: only reports whose scope selection belongs to it (optional)
 	format := "format_example" // string | Download format (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	r, err := apiClient.ReportsAPI.GetReportsExport(context.Background()).Status(status).Severity(severity).Q(q).Range_(range_).From(from).To(to).Date(date).Urgent(urgent).Sort(sort).Dir(dir).Page(page).Size(size).Engagement(engagement).Format(format).Execute()
+	r, err := apiClient.ReportsAPI.GetReportsExport(context.Background()).Status(status).Severity(severity).Q(q).Range_(range_).From(from).To(to).Date(date).Urgent(urgent).Sort(sort).Dir(dir).Page(page).Size(size).Engagement(engagement).Scope(scope).Format(format).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `ReportsAPI.GetReportsExport``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -515,6 +518,7 @@ Name | Type | Description  | Notes
  **page** | **string** | Page number, from 1 | 
  **size** | **string** | Rows per page | 
  **engagement** | **string** | Engagement as org_slug/engagement_slug | 
+ **scope** | **[]string** | Inventory asset id: only reports whose scope selection belongs to it | 
  **format** | **string** | Download format | 
 
 ### Return type

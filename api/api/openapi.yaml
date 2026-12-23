@@ -2776,6 +2776,18 @@ paths:
         schema:
           type: string
         style: form
+      - description: "Inventory asset id: only reports whose scope selection belongs\
+          \ to it"
+        explode: true
+        in: query
+        name: scope
+        required: false
+        schema:
+          items:
+            type: string
+          type: array
+          default: null
+        style: form
       responses:
         "200":
           content:
@@ -2973,6 +2985,18 @@ paths:
         required: false
         schema:
           type: string
+        style: form
+      - description: "Inventory asset id: only reports whose scope selection belongs\
+          \ to it"
+        explode: true
+        in: query
+        name: scope
+        required: false
+        schema:
+          items:
+            type: string
+          type: array
+          default: null
         style: form
       - description: Download format
         explode: true

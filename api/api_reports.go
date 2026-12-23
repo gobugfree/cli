@@ -41,6 +41,7 @@ type ReportsAPIGetReportsRequest struct {
 	page *string
 	size *string
 	engagement *string
+	scope *[]string
 }
 
 // Workflow states to include
@@ -118,6 +119,12 @@ func (r ReportsAPIGetReportsRequest) Size(size string) ReportsAPIGetReportsReque
 // Engagement as org_slug/engagement_slug
 func (r ReportsAPIGetReportsRequest) Engagement(engagement string) ReportsAPIGetReportsRequest {
 	r.engagement = &engagement
+	return r
+}
+
+// Inventory asset id: only reports whose scope selection belongs to it
+func (r ReportsAPIGetReportsRequest) Scope(scope []string) ReportsAPIGetReportsRequest {
+	r.scope = &scope
 	return r
 }
 
@@ -213,6 +220,17 @@ func (a *ReportsAPIService) GetReportsExecute(r ReportsAPIGetReportsRequest) (*R
 	}
 	if r.engagement != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "engagement", r.engagement, "form", "")
+	}
+	if r.scope != nil {
+		t := *r.scope
+		if reflect.TypeOf(t).Kind() == reflect.Slice {
+			s := reflect.ValueOf(t)
+			for i := 0; i < s.Len(); i++ {
+				parameterAddToHeaderOrQuery(localVarQueryParams, "scope", s.Index(i).Interface(), "form", "multi")
+			}
+		} else {
+			parameterAddToHeaderOrQuery(localVarQueryParams, "scope", t, "form", "multi")
+		}
 	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
@@ -804,6 +822,7 @@ type ReportsAPIGetReportsExportRequest struct {
 	page *string
 	size *string
 	engagement *string
+	scope *[]string
 	format *string
 }
 
@@ -882,6 +901,12 @@ func (r ReportsAPIGetReportsExportRequest) Size(size string) ReportsAPIGetReport
 // Engagement as org_slug/engagement_slug
 func (r ReportsAPIGetReportsExportRequest) Engagement(engagement string) ReportsAPIGetReportsExportRequest {
 	r.engagement = &engagement
+	return r
+}
+
+// Inventory asset id: only reports whose scope selection belongs to it
+func (r ReportsAPIGetReportsExportRequest) Scope(scope []string) ReportsAPIGetReportsExportRequest {
+	r.scope = &scope
 	return r
 }
 
@@ -981,6 +1006,17 @@ func (a *ReportsAPIService) GetReportsExportExecute(r ReportsAPIGetReportsExport
 	}
 	if r.engagement != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "engagement", r.engagement, "form", "")
+	}
+	if r.scope != nil {
+		t := *r.scope
+		if reflect.TypeOf(t).Kind() == reflect.Slice {
+			s := reflect.ValueOf(t)
+			for i := 0; i < s.Len(); i++ {
+				parameterAddToHeaderOrQuery(localVarQueryParams, "scope", s.Index(i).Interface(), "form", "multi")
+			}
+		} else {
+			parameterAddToHeaderOrQuery(localVarQueryParams, "scope", t, "form", "multi")
+		}
 	}
 	if r.format != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "format", r.format, "form", "")
