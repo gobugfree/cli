@@ -89,7 +89,7 @@ func main() {
 	accountHolder := "accountHolder_example" // string | Name of the account holder
 	bic := "bic_example" // string | BIC of the bank
 	city := "city_example" // string | City
-	country := "country_example" // string | Country
+	country := "country_example" // string | Country as its ISO 3166-1 alpha-2 code; a country name is read too
 	currency := "currency_example" // string | Currency the account receives
 	postalCode := "postalCode_example" // string | Postal code
 	street := "street_example" // string | Street and number
@@ -123,7 +123,7 @@ Name | Type | Description  | Notes
  **accountHolder** | **string** | Name of the account holder | 
  **bic** | **string** | BIC of the bank | 
  **city** | **string** | City | 
- **country** | **string** | Country | 
+ **country** | **string** | Country as its ISO 3166-1 alpha-2 code; a country name is read too | 
  **currency** | **string** | Currency the account receives | 
  **postalCode** | **string** | Postal code | 
  **street** | **string** | Street and number | 

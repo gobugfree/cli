@@ -151,7 +151,7 @@ func (r PayoutsAPIPostPayoutsMethodRequest) City(city string) PayoutsAPIPostPayo
 	return r
 }
 
-// Country
+// Country as its ISO 3166-1 alpha-2 code; a country name is read too
 func (r PayoutsAPIPostPayoutsMethodRequest) Country(country string) PayoutsAPIPostPayoutsMethodRequest {
 	r.country = &country
 	return r
