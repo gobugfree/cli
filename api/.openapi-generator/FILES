@@ -2,7 +2,6 @@ README.md
 api/openapi.yaml
 api_account.go
 api_badges.go
-api_dev.go
 api_docs.go
 api_domain_confirmation.go
 api_embed.go
@@ -37,7 +36,6 @@ docs/ApidocReference.md
 docs/BadgeCatalogItem.md
 docs/BadgeCatalogItemList.md
 docs/BadgesAPI.md
-docs/DevAPI.md
 docs/DocsAPI.md
 docs/DocumentDeliverable.md
 docs/DocumentDeliverableFindings.md

@@ -53,8 +53,6 @@ type APIClient struct {
 
 	BadgesAPI *BadgesAPIService
 
-	DevAPI *DevAPIService
-
 	DocsAPI *DocsAPIService
 
 	DomainConfirmationAPI *DomainConfirmationAPIService
@@ -126,7 +124,6 @@ func NewAPIClient(cfg *Configuration) *APIClient {
 	// API Services
 	c.AccountAPI = (*AccountAPIService)(&c.common)
 	c.BadgesAPI = (*BadgesAPIService)(&c.common)
-	c.DevAPI = (*DevAPIService)(&c.common)
 	c.DocsAPI = (*DocsAPIService)(&c.common)
 	c.DomainConfirmationAPI = (*DomainConfirmationAPIService)(&c.common)
 	c.EmbedAPI = (*EmbedAPIService)(&c.common)
