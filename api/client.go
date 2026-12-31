@@ -57,6 +57,8 @@ type APIClient struct {
 
 	DomainConfirmationAPI *DomainConfirmationAPIService
 
+	DownloadAPI *DownloadAPIService
+
 	EmbedAPI *EmbedAPIService
 
 	EngagementsAPI *EngagementsAPIService
@@ -101,6 +103,8 @@ type APIClient struct {
 
 	SettingsAPI *SettingsAPIService
 
+	SharedAPI *SharedAPIService
+
 	UploadAPI *UploadAPIService
 
 	VerificationAPI *VerificationAPIService
@@ -126,6 +130,7 @@ func NewAPIClient(cfg *Configuration) *APIClient {
 	c.BadgesAPI = (*BadgesAPIService)(&c.common)
 	c.DocsAPI = (*DocsAPIService)(&c.common)
 	c.DomainConfirmationAPI = (*DomainConfirmationAPIService)(&c.common)
+	c.DownloadAPI = (*DownloadAPIService)(&c.common)
 	c.EmbedAPI = (*EmbedAPIService)(&c.common)
 	c.EngagementsAPI = (*EngagementsAPIService)(&c.common)
 	c.EventInviteAPI = (*EventInviteAPIService)(&c.common)
@@ -148,6 +153,7 @@ func NewAPIClient(cfg *Configuration) *APIClient {
 	c.RetestsAPI = (*RetestsAPIService)(&c.common)
 	c.SearchAPI = (*SearchAPIService)(&c.common)
 	c.SettingsAPI = (*SettingsAPIService)(&c.common)
+	c.SharedAPI = (*SharedAPIService)(&c.common)
 	c.UploadAPI = (*UploadAPIService)(&c.common)
 	c.VerificationAPI = (*VerificationAPIService)(&c.common)
 

@@ -222,6 +222,30 @@
         ],
         "type": "object"
       },
+      "DocumentSharedExport": {
+        "properties": {
+          "expiresAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "fileName": {
+            "type": "string"
+          },
+          "organization": {
+            "type": "string"
+          },
+          "size": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "organization",
+          "fileName",
+          "size",
+          "expiresAt"
+        ],
+        "type": "object"
+      },
       "DocumentStatementState": {
         "properties": {
           "closing": {
@@ -1791,6 +1815,80 @@
         ],
         "type": "object"
       },
+      "RemediationNote": {
+        "properties": {
+          "author": {
+            "type": "string"
+          },
+          "body": {
+            "type": "string"
+          },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "from": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "body",
+          "from",
+          "createdAt"
+        ],
+        "type": "object"
+      },
+      "RemediationShared": {
+        "properties": {
+          "asset": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "expiresAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "impact": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "notes": {
+            "items": {
+              "$ref": "#/components/schemas/RemediationNote"
+            },
+            "type": "array"
+          },
+          "poc": {
+            "type": "string"
+          },
+          "recommendation": {
+            "type": "string"
+          },
+          "severity": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "steps": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "status",
+          "expiresAt",
+          "notes"
+        ],
+        "type": "object"
+      },
       "Report": {
         "properties": {
           "assetIdentifier": {
@@ -3299,6 +3397,79 @@
         "summary": "Confirm the email domain claim behind a confirmation link; the link works once",
         "tags": [
           "domain-confirmation"
+        ]
+      }
+    },
+    "/download/{token}": {
+      "get": {
+        "operationId": "getDownloadByToken",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DocumentSharedExport"
+                }
+              }
+            },
+            "description": "The organization, the file name, its size in bytes, and the expiry"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "The page behind a one-time link to an export: who sent the document and until when the link gives it; opening it does not use the link up; public: the token is the credential",
+        "tags": [
+          "download"
+        ]
+      },
+      "post": {
+        "operationId": "postDownloadByToken",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "JSON when the request accepts application/json, HTML otherwise."
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "Download the document behind a one-time link; the link gives it once; public: the token is the credential",
+        "tags": [
+          "download"
         ]
       }
     },
@@ -6057,6 +6228,34 @@
                     ],
                     "type": "string"
                   },
+                  "findings_due_soon": {
+                    "description": "Organization members: send \"on\" for email when open findings are due in the next days, omit to switch it off",
+                    "enum": [
+                      "on"
+                    ],
+                    "type": "string"
+                  },
+                  "findings_exploited": {
+                    "description": "Organization members: send \"on\" for email when the vulnerability behind an open finding is known to be exploited, omit to switch it off",
+                    "enum": [
+                      "on"
+                    ],
+                    "type": "string"
+                  },
+                  "findings_overdue": {
+                    "description": "Organization members: send \"on\" for email when the deadline of open findings has passed, omit to switch it off",
+                    "enum": [
+                      "on"
+                    ],
+                    "type": "string"
+                  },
+                  "github_stopped": {
+                    "description": "Organization administrators: send \"on\" for email when a connected GitHub repository takes no issues any more, omit to switch it off",
+                    "enum": [
+                      "on"
+                    ],
+                    "type": "string"
+                  },
                   "location_offline": {
                     "description": "Organization members: send \"on\" for email when one of your organization's own locations no longer answers, omit to switch it off",
                     "enum": [
@@ -7414,9 +7613,11 @@
                   "triaging",
                   "validated",
                   "accepted",
+                  "in_progress",
                   "fixed",
                   "closed",
                   "reopened",
+                  "risk_accepted",
                   "rejected",
                   "duplicate",
                   "draft"
@@ -7656,9 +7857,11 @@
                   "triaging",
                   "validated",
                   "accepted",
+                  "in_progress",
                   "fixed",
                   "closed",
                   "reopened",
+                  "risk_accepted",
                   "rejected",
                   "duplicate",
                   "draft"
@@ -8063,7 +8266,8 @@
                       "researcher_internal",
                       "organization",
                       "organization_internal",
-                      "direct"
+                      "direct",
+                      "external"
                     ],
                     "type": "string"
                   },
@@ -9652,6 +9856,170 @@
         "summary": "Remove an own skill",
         "tags": [
           "settings"
+        ]
+      }
+    },
+    "/shared/reports/{token}": {
+      "get": {
+        "operationId": "getSharedReportsByToken",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RemediationShared"
+                }
+              }
+            },
+            "description": "The report's facts, its content, and the notes"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "The report behind a handover link: what to fix and the notes so far; public: the token is the credential; 404 once the link is revoked or expired or the report is closed",
+        "tags": [
+          "shared"
+        ]
+      }
+    },
+    "/shared/reports/{token}/fixed": {
+      "post": {
+        "operationId": "postSharedReportsFixed",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "JSON when the request accepts application/json, HTML otherwise."
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "Tell the organization that the fix is in place, through a handover link; public: the token is the credential; 409 unless the report is accepted, reopened, or in progress",
+        "tags": [
+          "shared"
+        ]
+      }
+    },
+    "/shared/reports/{token}/notes": {
+      "post": {
+        "operationId": "postSharedReportsNotes",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "properties": {
+                  "body": {
+                    "description": "The message to the organization",
+                    "maxLength": 5000,
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "body"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "JSON when the request accepts application/json, HTML otherwise."
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "Add a note to the report behind a handover link; public: the token is the credential; 429 at the daily limit",
+        "tags": [
+          "shared"
+        ]
+      }
+    },
+    "/shared/reports/{token}/working": {
+      "post": {
+        "operationId": "postSharedReportsWorking",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "JSON when the request accepts application/json, HTML otherwise."
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "Tell the organization that work on the fix started, through a handover link; public: the token is the credential; 409 unless the report is accepted or reopened",
+        "tags": [
+          "shared"
         ]
       }
     },

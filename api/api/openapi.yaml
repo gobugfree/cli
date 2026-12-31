@@ -236,6 +236,59 @@ paths:
         works once
       tags:
       - domain-confirmation
+  /download/{token}:
+    get:
+      operationId: getDownloadByToken
+      parameters:
+      - explode: false
+        in: path
+        name: token
+        required: true
+        schema:
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DocumentSharedExport"
+          description: "The organization, the file name, its size in bytes, and the\
+            \ expiry"
+        default:
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+          description: Error
+      summary: "The page behind a one-time link to an export: who sent the document\
+        \ and until when the link gives it; opening it does not use the link up; public:\
+        \ the token is the credential"
+      tags:
+      - download
+    post:
+      operationId: postDownloadByToken
+      parameters:
+      - explode: false
+        in: path
+        name: token
+        required: true
+        schema:
+          type: string
+        style: simple
+      responses:
+        "200":
+          description: "JSON when the request accepts application/json, HTML otherwise."
+        default:
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+          description: Error
+      summary: "Download the document behind a one-time link; the link gives it once;\
+        \ public: the token is the credential"
+      tags:
+      - download
   /embed/resize.js:
     get:
       operationId: getEmbedResizeJs
@@ -2529,9 +2582,11 @@ paths:
             - triaging
             - validated
             - accepted
+            - in_progress
             - fixed
             - closed
             - reopened
+            - risk_accepted
             - rejected
             - duplicate
             - draft
@@ -2739,9 +2794,11 @@ paths:
             - triaging
             - validated
             - accepted
+            - in_progress
             - fixed
             - closed
             - reopened
+            - risk_accepted
             - rejected
             - duplicate
             - draft
@@ -3899,6 +3956,115 @@ paths:
       summary: Remove an own skill
       tags:
       - settings
+  /shared/reports/{token}:
+    get:
+      operationId: getSharedReportsByToken
+      parameters:
+      - explode: false
+        in: path
+        name: token
+        required: true
+        schema:
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RemediationShared"
+          description: "The report's facts, its content, and the notes"
+        default:
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+          description: Error
+      summary: "The report behind a handover link: what to fix and the notes so far;\
+        \ public: the token is the credential; 404 once the link is revoked or expired\
+        \ or the report is closed"
+      tags:
+      - shared
+  /shared/reports/{token}/fixed:
+    post:
+      operationId: postSharedReportsFixed
+      parameters:
+      - explode: false
+        in: path
+        name: token
+        required: true
+        schema:
+          type: string
+        style: simple
+      responses:
+        "200":
+          description: "JSON when the request accepts application/json, HTML otherwise."
+        default:
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+          description: Error
+      summary: "Tell the organization that the fix is in place, through a handover\
+        \ link; public: the token is the credential; 409 unless the report is accepted,\
+        \ reopened, or in progress"
+      tags:
+      - shared
+  /shared/reports/{token}/notes:
+    post:
+      operationId: postSharedReportsNotes
+      parameters:
+      - explode: false
+        in: path
+        name: token
+        required: true
+        schema:
+          type: string
+        style: simple
+      requestBody:
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: "#/components/schemas/postSharedReportsNotes_request"
+        required: true
+      responses:
+        "200":
+          description: "JSON when the request accepts application/json, HTML otherwise."
+        default:
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+          description: Error
+      summary: "Add a note to the report behind a handover link; public: the token\
+        \ is the credential; 429 at the daily limit"
+      tags:
+      - shared
+  /shared/reports/{token}/working:
+    post:
+      operationId: postSharedReportsWorking
+      parameters:
+      - explode: false
+        in: path
+        name: token
+        required: true
+        schema:
+          type: string
+        style: simple
+      responses:
+        "200":
+          description: "JSON when the request accepts application/json, HTML otherwise."
+        default:
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+          description: Error
+      summary: "Tell the organization that work on the fix started, through a handover\
+        \ link; public: the token is the credential; 409 unless the report is accepted\
+        \ or reopened"
+      tags:
+      - shared
   /upload/{token}:
     get:
       operationId: getUploadByToken
@@ -4268,6 +4434,27 @@ components:
       required:
       - name
       - scanStatus
+      - size
+    DocumentSharedExport:
+      example:
+        expiresAt: 2000-01-23T04:56:07.000+00:00
+        fileName: fileName
+        organization: organization
+        size: 0
+      properties:
+        expiresAt:
+          format: date-time
+          type: string
+        fileName:
+          type: string
+        organization:
+          type: string
+        size:
+          type: integer
+      required:
+      - expiresAt
+      - fileName
+      - organization
       - size
     DocumentStatementState:
       example:
@@ -6127,6 +6314,82 @@ components:
           default: null
       required:
       - items
+    RemediationNote:
+      example:
+        author: author
+        body: body
+        createdAt: 2000-01-23T04:56:07.000+00:00
+        from: from
+      properties:
+        author:
+          type: string
+        body:
+          type: string
+        createdAt:
+          format: date-time
+          type: string
+        from:
+          type: string
+      required:
+      - body
+      - createdAt
+      - from
+    RemediationShared:
+      example:
+        asset: asset
+        description: description
+        expiresAt: 2000-01-23T04:56:07.000+00:00
+        impact: impact
+        message: message
+        notes:
+        - author: author
+          body: body
+          createdAt: 2000-01-23T04:56:07.000+00:00
+          from: from
+        - author: author
+          body: body
+          createdAt: 2000-01-23T04:56:07.000+00:00
+          from: from
+        poc: poc
+        recommendation: recommendation
+        severity: severity
+        status: status
+        steps: steps
+        title: title
+      properties:
+        asset:
+          type: string
+        description:
+          type: string
+        expiresAt:
+          format: date-time
+          type: string
+        impact:
+          type: string
+        message:
+          type: string
+        notes:
+          items:
+            $ref: "#/components/schemas/RemediationNote"
+          type: array
+          default: null
+        poc:
+          type: string
+        recommendation:
+          type: string
+        severity:
+          type: string
+        status:
+          type: string
+        steps:
+          type: string
+        title:
+          type: string
+      required:
+      - expiresAt
+      - notes
+      - status
+      - title
     Report:
       example:
         assetIdentifier: assetIdentifier
@@ -7904,6 +8167,31 @@ components:
           enum:
           - "on"
           type: string
+        findings_due_soon:
+          description: "Organization members: send \"on\" for email when open findings\
+            \ are due in the next days, omit to switch it off"
+          enum:
+          - "on"
+          type: string
+        findings_exploited:
+          description: "Organization members: send \"on\" for email when the vulnerability\
+            \ behind an open finding is known to be exploited, omit to switch it off"
+          enum:
+          - "on"
+          type: string
+        findings_overdue:
+          description: "Organization members: send \"on\" for email when the deadline\
+            \ of open findings has passed, omit to switch it off"
+          enum:
+          - "on"
+          type: string
+        github_stopped:
+          description: "Organization administrators: send \"on\" for email when a\
+            \ connected GitHub repository takes no issues any more, omit to switch\
+            \ it off"
+          enum:
+          - "on"
+          type: string
         location_offline:
           description: "Organization members: send \"on\" for email when one of your\
             \ organization's own locations no longer answers, omit to switch it off"
@@ -8209,6 +8497,7 @@ components:
           - organization
           - organization_internal
           - direct
+          - external
           type: string
         body:
           description: The message text
@@ -8382,6 +8671,15 @@ components:
       required:
       - level
       - name
+    postSharedReportsNotes_request:
+      properties:
+        body:
+          description: The message to the organization
+          maxLength: 5000
+          minLength: 1
+          type: string
+      required:
+      - body
   securitySchemes:
     bearer:
       bearerFormat: JWT

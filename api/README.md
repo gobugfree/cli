@@ -81,6 +81,8 @@ Class | Method | HTTP request | Description
 *DocsAPI* | [**GetHelp**](docs/DocsAPI.md#gethelp) | **Get** /help | Help for one screen: what the page does and the agent and gbf operations reachable from it, scoped to the caller
 *DomainConfirmationAPI* | [**GetDomainConfirmationByToken**](docs/DomainConfirmationAPI.md#getdomainconfirmationbytoken) | **Get** /domain-confirmation/{token} | What a domain confirmation link would confirm: the domain and the organization; 404 for an invalid or expired link
 *DomainConfirmationAPI* | [**PostDomainConfirmationByToken**](docs/DomainConfirmationAPI.md#postdomainconfirmationbytoken) | **Post** /domain-confirmation/{token} | Confirm the email domain claim behind a confirmation link; the link works once
+*DownloadAPI* | [**GetDownloadByToken**](docs/DownloadAPI.md#getdownloadbytoken) | **Get** /download/{token} | The page behind a one-time link to an export: who sent the document and until when the link gives it; opening it does not use the link up; public: the token is the credential
+*DownloadAPI* | [**PostDownloadByToken**](docs/DownloadAPI.md#postdownloadbytoken) | **Post** /download/{token} | Download the document behind a one-time link; the link gives it once; public: the token is the credential
 *EmbedAPI* | [**GetEmbedByOrgSlugAndEngagementSlug**](docs/EmbedAPI.md#getembedbyorgslugandengagementslug) | **Get** /embed/{org_slug}/{engagement_slug} | The anonymous vulnerability submission form of a public VDP that embeds it or requires no verification, frameable by the allowed origins of the embed setting; 404 for any other engagement
 *EmbedAPI* | [**GetEmbedResizeJs**](docs/EmbedAPI.md#getembedresizejs) | **Get** /embed/resize.js | The script a customer page loads with the embed snippet; it sizes the frame to the form
 *EmbedAPI* | [**PostEmbedByOrgSlugAndEngagementSlug**](docs/EmbedAPI.md#postembedbyorgslugandengagementslug) | **Post** /embed/{org_slug}/{engagement_slug} | Submit a report anonymously through the embedded form with its proof of work; 429 when the per-IP budget is spent
@@ -200,6 +202,10 @@ Class | Method | HTTP request | Description
 *SettingsAPI* | [**PostSettingsSecurityActions**](docs/SettingsAPI.md#postsettingssecurityactions) | **Post** /settings/security/actions | Start a sign-in method action in Keycloak (add a passkey, set up recovery codes, change the password, change the email, link Microsoft, remove a method) and send the browser there; browser sessions only, a JSON client gets 400
 *SettingsAPI* | [**PostSettingsSkills**](docs/SettingsAPI.md#postsettingsskills) | **Post** /settings/skills | Add a skill from the shared taxonomy, or change its level
 *SettingsAPI* | [**PostSettingsSkillsDelete**](docs/SettingsAPI.md#postsettingsskillsdelete) | **Post** /settings/skills/{id}/delete | Remove an own skill
+*SharedAPI* | [**GetSharedReportsByToken**](docs/SharedAPI.md#getsharedreportsbytoken) | **Get** /shared/reports/{token} | The report behind a handover link: what to fix and the notes so far; public: the token is the credential; 404 once the link is revoked or expired or the report is closed
+*SharedAPI* | [**PostSharedReportsFixed**](docs/SharedAPI.md#postsharedreportsfixed) | **Post** /shared/reports/{token}/fixed | Tell the organization that the fix is in place, through a handover link; public: the token is the credential; 409 unless the report is accepted, reopened, or in progress
+*SharedAPI* | [**PostSharedReportsNotes**](docs/SharedAPI.md#postsharedreportsnotes) | **Post** /shared/reports/{token}/notes | Add a note to the report behind a handover link; public: the token is the credential; 429 at the daily limit
+*SharedAPI* | [**PostSharedReportsWorking**](docs/SharedAPI.md#postsharedreportsworking) | **Post** /shared/reports/{token}/working | Tell the organization that work on the fix started, through a handover link; public: the token is the credential; 409 unless the report is accepted or reopened
 *UploadAPI* | [**GetUploadByToken**](docs/UploadAPI.md#getuploadbytoken) | **Get** /upload/{token} | The page behind an upload link: the organization the files go to, the link&#39;s label, and until when it takes files; public: the token is the credential
 *UploadAPI* | [**PostUploadByToken**](docs/UploadAPI.md#postuploadbytoken) | **Post** /upload/{token} | Upload one file through an upload link (multipart: the file as &#39;file&#39; and an optional &#39;summary&#39;); public: the token is the credential
 *VerificationAPI* | [**GetVerification**](docs/VerificationAPI.md#getverification) | **Get** /verification | The researcher&#39;s verification level, latest attempt, and available methods
@@ -218,6 +224,7 @@ Class | Method | HTTP request | Description
  - [DocumentDeliverables](docs/DocumentDeliverables.md)
  - [DocumentPublicUploadLink](docs/DocumentPublicUploadLink.md)
  - [DocumentReceived](docs/DocumentReceived.md)
+ - [DocumentSharedExport](docs/DocumentSharedExport.md)
  - [DocumentStatementState](docs/DocumentStatementState.md)
  - [EngagementBadge](docs/EngagementBadge.md)
  - [EngagementCVSSBand](docs/EngagementCVSSBand.md)
@@ -267,6 +274,8 @@ Class | Method | HTTP request | Description
  - [OrganizationList](docs/OrganizationList.md)
  - [ProofExternalProfile](docs/ProofExternalProfile.md)
  - [ProofExternalProfileList](docs/ProofExternalProfileList.md)
+ - [RemediationNote](docs/RemediationNote.md)
+ - [RemediationShared](docs/RemediationShared.md)
  - [Report](docs/Report.md)
  - [ReportAssessment](docs/ReportAssessment.md)
  - [ReportAttachment](docs/ReportAttachment.md)

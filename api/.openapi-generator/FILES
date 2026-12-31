@@ -4,6 +4,7 @@ api_account.go
 api_badges.go
 api_docs.go
 api_domain_confirmation.go
+api_download.go
 api_embed.go
 api_engagements.go
 api_event_invite.go
@@ -26,6 +27,7 @@ api_researchers.go
 api_retests.go
 api_search.go
 api_settings.go
+api_shared.go
 api_upload.go
 api_verification.go
 client.go
@@ -42,8 +44,10 @@ docs/DocumentDeliverableFindings.md
 docs/DocumentDeliverables.md
 docs/DocumentPublicUploadLink.md
 docs/DocumentReceived.md
+docs/DocumentSharedExport.md
 docs/DocumentStatementState.md
 docs/DomainConfirmationAPI.md
+docs/DownloadAPI.md
 docs/EmbedAPI.md
 docs/EngagementBadge.md
 docs/EngagementCVSSBand.md
@@ -108,6 +112,8 @@ docs/ProfileAPI.md
 docs/ProofExternalProfile.md
 docs/ProofExternalProfileList.md
 docs/PublicAPI.md
+docs/RemediationNote.md
+docs/RemediationShared.md
 docs/Report.md
 docs/ReportAssessment.md
 docs/ReportAttachment.md
@@ -139,6 +145,7 @@ docs/SearchAPI.md
 docs/SearchResult.md
 docs/SearchResultList.md
 docs/SettingsAPI.md
+docs/SharedAPI.md
 docs/UploadAPI.md
 docs/UserCertification.md
 docs/UserCertificationList.md
@@ -163,6 +170,7 @@ model_document_deliverable_findings.go
 model_document_deliverables.go
 model_document_public_upload_link.go
 model_document_received.go
+model_document_shared_export.go
 model_document_statement_state.go
 model_engagement_badge.go
 model_engagement_cvss_band.go
@@ -212,6 +220,8 @@ model_organization_invitation_list.go
 model_organization_list.go
 model_proof_external_profile.go
 model_proof_external_profile_list.go
+model_remediation_note.go
+model_remediation_shared.go
 model_report.go
 model_report_assessment.go
 model_report_attachment.go

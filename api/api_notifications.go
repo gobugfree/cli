@@ -355,6 +355,10 @@ type NotificationsAPIPostNotificationsPreferencesRequest struct {
 	engagementStatusChanged *string
 	exposureLookalikeRegistered *string
 	exposureSurfaceGrew *string
+	findingsDueSoon *string
+	findingsExploited *string
+	findingsOverdue *string
+	githubStopped *string
 	locationOffline *string
 	locationOnline *string
 	orgReportAwaitingFeedback *string
@@ -424,6 +428,30 @@ func (r NotificationsAPIPostNotificationsPreferencesRequest) ExposureLookalikeRe
 // Organization members: send \\\&quot;on\\\&quot; for email when a new open port is found, omit to switch it off
 func (r NotificationsAPIPostNotificationsPreferencesRequest) ExposureSurfaceGrew(exposureSurfaceGrew string) NotificationsAPIPostNotificationsPreferencesRequest {
 	r.exposureSurfaceGrew = &exposureSurfaceGrew
+	return r
+}
+
+// Organization members: send \\\&quot;on\\\&quot; for email when open findings are due in the next days, omit to switch it off
+func (r NotificationsAPIPostNotificationsPreferencesRequest) FindingsDueSoon(findingsDueSoon string) NotificationsAPIPostNotificationsPreferencesRequest {
+	r.findingsDueSoon = &findingsDueSoon
+	return r
+}
+
+// Organization members: send \\\&quot;on\\\&quot; for email when the vulnerability behind an open finding is known to be exploited, omit to switch it off
+func (r NotificationsAPIPostNotificationsPreferencesRequest) FindingsExploited(findingsExploited string) NotificationsAPIPostNotificationsPreferencesRequest {
+	r.findingsExploited = &findingsExploited
+	return r
+}
+
+// Organization members: send \\\&quot;on\\\&quot; for email when the deadline of open findings has passed, omit to switch it off
+func (r NotificationsAPIPostNotificationsPreferencesRequest) FindingsOverdue(findingsOverdue string) NotificationsAPIPostNotificationsPreferencesRequest {
+	r.findingsOverdue = &findingsOverdue
+	return r
+}
+
+// Organization administrators: send \\\&quot;on\\\&quot; for email when a connected GitHub repository takes no issues any more, omit to switch it off
+func (r NotificationsAPIPostNotificationsPreferencesRequest) GithubStopped(githubStopped string) NotificationsAPIPostNotificationsPreferencesRequest {
+	r.githubStopped = &githubStopped
 	return r
 }
 
@@ -602,6 +630,18 @@ func (a *NotificationsAPIService) PostNotificationsPreferencesExecute(r Notifica
 	}
 	if r.exposureSurfaceGrew != nil {
 		parameterAddToHeaderOrQuery(localVarFormParams, "exposure_surface_grew", r.exposureSurfaceGrew, "", "")
+	}
+	if r.findingsDueSoon != nil {
+		parameterAddToHeaderOrQuery(localVarFormParams, "findings_due_soon", r.findingsDueSoon, "", "")
+	}
+	if r.findingsExploited != nil {
+		parameterAddToHeaderOrQuery(localVarFormParams, "findings_exploited", r.findingsExploited, "", "")
+	}
+	if r.findingsOverdue != nil {
+		parameterAddToHeaderOrQuery(localVarFormParams, "findings_overdue", r.findingsOverdue, "", "")
+	}
+	if r.githubStopped != nil {
+		parameterAddToHeaderOrQuery(localVarFormParams, "github_stopped", r.githubStopped, "", "")
 	}
 	if r.locationOffline != nil {
 		parameterAddToHeaderOrQuery(localVarFormParams, "location_offline", r.locationOffline, "", "")
