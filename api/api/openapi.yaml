@@ -8161,9 +8161,16 @@ components:
           enum:
           - "on"
           type: string
+        exposure_subdomains_found:
+          description: "Organization members: send \"on\" for email when a subdomain\
+            \ that was not listed before is found, omit to switch it off"
+          enum:
+          - "on"
+          type: string
         exposure_surface_grew:
           description: "Organization members: send \"on\" for email when a new open\
-            \ port is found, omit to switch it off"
+            \ port or a subdomain that can be taken over is found, omit to switch\
+            \ it off"
           enum:
           - "on"
           type: string
@@ -8270,9 +8277,27 @@ components:
           enum:
           - "on"
           type: string
+        scan_finished:
+          description: "Organization members: send \"on\" for email when a scan of\
+            \ an asset has finished, omit to switch it off"
+          enum:
+          - "on"
+          type: string
         scan_report_published:
           description: "Organization members: send \"on\" for email on new scan reports,\
             \ omit to switch it off"
+          enum:
+          - "on"
+          type: string
+        scan_schedule_paused:
+          description: "Organization administrators: send \"on\" for email when the\
+            \ planned scans of an asset are paused, omit to switch it off"
+          enum:
+          - "on"
+          type: string
+        scanner_outdated:
+          description: "Organization members: send \"on\" for email when one of your\
+            \ organization's own scanners needs an update, omit to switch it off"
           enum:
           - "on"
           type: string

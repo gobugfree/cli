@@ -354,6 +354,7 @@ type NotificationsAPIPostNotificationsPreferencesRequest struct {
 	engagementRulesChanged *string
 	engagementStatusChanged *string
 	exposureLookalikeRegistered *string
+	exposureSubdomainsFound *string
 	exposureSurfaceGrew *string
 	findingsDueSoon *string
 	findingsExploited *string
@@ -372,7 +373,10 @@ type NotificationsAPIPostNotificationsPreferencesRequest struct {
 	reportCommentAdded *string
 	reportInfoRequested *string
 	reportStatusChanged *string
+	scanFinished *string
 	scanReportPublished *string
+	scanSchedulePaused *string
+	scannerOutdated *string
 	uploadLinkReceived *string
 	versionDecided *string
 }
@@ -425,7 +429,13 @@ func (r NotificationsAPIPostNotificationsPreferencesRequest) ExposureLookalikeRe
 	return r
 }
 
-// Organization members: send \\\&quot;on\\\&quot; for email when a new open port is found, omit to switch it off
+// Organization members: send \\\&quot;on\\\&quot; for email when a subdomain that was not listed before is found, omit to switch it off
+func (r NotificationsAPIPostNotificationsPreferencesRequest) ExposureSubdomainsFound(exposureSubdomainsFound string) NotificationsAPIPostNotificationsPreferencesRequest {
+	r.exposureSubdomainsFound = &exposureSubdomainsFound
+	return r
+}
+
+// Organization members: send \\\&quot;on\\\&quot; for email when a new open port or a subdomain that can be taken over is found, omit to switch it off
 func (r NotificationsAPIPostNotificationsPreferencesRequest) ExposureSurfaceGrew(exposureSurfaceGrew string) NotificationsAPIPostNotificationsPreferencesRequest {
 	r.exposureSurfaceGrew = &exposureSurfaceGrew
 	return r
@@ -533,9 +543,27 @@ func (r NotificationsAPIPostNotificationsPreferencesRequest) ReportStatusChanged
 	return r
 }
 
+// Organization members: send \\\&quot;on\\\&quot; for email when a scan of an asset has finished, omit to switch it off
+func (r NotificationsAPIPostNotificationsPreferencesRequest) ScanFinished(scanFinished string) NotificationsAPIPostNotificationsPreferencesRequest {
+	r.scanFinished = &scanFinished
+	return r
+}
+
 // Organization members: send \\\&quot;on\\\&quot; for email on new scan reports, omit to switch it off
 func (r NotificationsAPIPostNotificationsPreferencesRequest) ScanReportPublished(scanReportPublished string) NotificationsAPIPostNotificationsPreferencesRequest {
 	r.scanReportPublished = &scanReportPublished
+	return r
+}
+
+// Organization administrators: send \\\&quot;on\\\&quot; for email when the planned scans of an asset are paused, omit to switch it off
+func (r NotificationsAPIPostNotificationsPreferencesRequest) ScanSchedulePaused(scanSchedulePaused string) NotificationsAPIPostNotificationsPreferencesRequest {
+	r.scanSchedulePaused = &scanSchedulePaused
+	return r
+}
+
+// Organization members: send \\\&quot;on\\\&quot; for email when one of your organization&#39;s own scanners needs an update, omit to switch it off
+func (r NotificationsAPIPostNotificationsPreferencesRequest) ScannerOutdated(scannerOutdated string) NotificationsAPIPostNotificationsPreferencesRequest {
+	r.scannerOutdated = &scannerOutdated
 	return r
 }
 
@@ -628,6 +656,9 @@ func (a *NotificationsAPIService) PostNotificationsPreferencesExecute(r Notifica
 	if r.exposureLookalikeRegistered != nil {
 		parameterAddToHeaderOrQuery(localVarFormParams, "exposure_lookalike_registered", r.exposureLookalikeRegistered, "", "")
 	}
+	if r.exposureSubdomainsFound != nil {
+		parameterAddToHeaderOrQuery(localVarFormParams, "exposure_subdomains_found", r.exposureSubdomainsFound, "", "")
+	}
 	if r.exposureSurfaceGrew != nil {
 		parameterAddToHeaderOrQuery(localVarFormParams, "exposure_surface_grew", r.exposureSurfaceGrew, "", "")
 	}
@@ -682,8 +713,17 @@ func (a *NotificationsAPIService) PostNotificationsPreferencesExecute(r Notifica
 	if r.reportStatusChanged != nil {
 		parameterAddToHeaderOrQuery(localVarFormParams, "report_status_changed", r.reportStatusChanged, "", "")
 	}
+	if r.scanFinished != nil {
+		parameterAddToHeaderOrQuery(localVarFormParams, "scan_finished", r.scanFinished, "", "")
+	}
 	if r.scanReportPublished != nil {
 		parameterAddToHeaderOrQuery(localVarFormParams, "scan_report_published", r.scanReportPublished, "", "")
+	}
+	if r.scanSchedulePaused != nil {
+		parameterAddToHeaderOrQuery(localVarFormParams, "scan_schedule_paused", r.scanSchedulePaused, "", "")
+	}
+	if r.scannerOutdated != nil {
+		parameterAddToHeaderOrQuery(localVarFormParams, "scanner_outdated", r.scannerOutdated, "", "")
 	}
 	if r.uploadLinkReceived != nil {
 		parameterAddToHeaderOrQuery(localVarFormParams, "upload_link_received", r.uploadLinkReceived, "", "")
