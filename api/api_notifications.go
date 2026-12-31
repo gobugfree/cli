@@ -346,13 +346,23 @@ func (a *NotificationsAPIService) GetNotificationsPreferencesExecute(r Notificat
 type NotificationsAPIPostNotificationsPreferencesRequest struct {
 	ctx context.Context
 	ApiService *NotificationsAPIService
+	availabilityCertificateExpiring *string
+	availabilityDomainExpiring *string
+	availabilityDown *string
+	availabilityRecovered *string
 	deliverableReleased *string
 	engagementRulesChanged *string
 	engagementStatusChanged *string
+	exposureLookalikeRegistered *string
+	exposureSurfaceGrew *string
+	locationOffline *string
+	locationOnline *string
 	orgReportAwaitingFeedback *string
 	orgReportCommentAdded *string
 	orgReportStatusChanged *string
 	orgReportSubmitted *string
+	organizationDomainProofFailing *string
+	organizationDomainProofLost *string
 	organizationJoinDecided *string
 	organizationJoinRequested *string
 	reportCommentAdded *string
@@ -361,6 +371,30 @@ type NotificationsAPIPostNotificationsPreferencesRequest struct {
 	scanReportPublished *string
 	uploadLinkReceived *string
 	versionDecided *string
+}
+
+// Organization members: send \\\&quot;on\\\&quot; for email before a certificate ends that one of your availability checks sees, omit to switch it off
+func (r NotificationsAPIPostNotificationsPreferencesRequest) AvailabilityCertificateExpiring(availabilityCertificateExpiring string) NotificationsAPIPostNotificationsPreferencesRequest {
+	r.availabilityCertificateExpiring = &availabilityCertificateExpiring
+	return r
+}
+
+// Organization members: send \\\&quot;on\\\&quot; for email before the registration of a domain ends that one of your availability checks watches, omit to switch it off
+func (r NotificationsAPIPostNotificationsPreferencesRequest) AvailabilityDomainExpiring(availabilityDomainExpiring string) NotificationsAPIPostNotificationsPreferencesRequest {
+	r.availabilityDomainExpiring = &availabilityDomainExpiring
+	return r
+}
+
+// Organization members: send \\\&quot;on\\\&quot; for email when an availability check of your organization fails, omit to switch it off
+func (r NotificationsAPIPostNotificationsPreferencesRequest) AvailabilityDown(availabilityDown string) NotificationsAPIPostNotificationsPreferencesRequest {
+	r.availabilityDown = &availabilityDown
+	return r
+}
+
+// Organization members: send \\\&quot;on\\\&quot; for email when an availability check answers again after an incident, omit to switch it off
+func (r NotificationsAPIPostNotificationsPreferencesRequest) AvailabilityRecovered(availabilityRecovered string) NotificationsAPIPostNotificationsPreferencesRequest {
+	r.availabilityRecovered = &availabilityRecovered
+	return r
 }
 
 // Organization members: send \\\&quot;on\\\&quot; for email on released engagement deliverables, omit to switch it off
@@ -378,6 +412,30 @@ func (r NotificationsAPIPostNotificationsPreferencesRequest) EngagementRulesChan
 // Send \\\&quot;on\\\&quot; for email on program status changes, omit to switch it off
 func (r NotificationsAPIPostNotificationsPreferencesRequest) EngagementStatusChanged(engagementStatusChanged string) NotificationsAPIPostNotificationsPreferencesRequest {
 	r.engagementStatusChanged = &engagementStatusChanged
+	return r
+}
+
+// Organization members: send \\\&quot;on\\\&quot; for email when a domain that is easily taken for one of yours is registered, omit to switch it off
+func (r NotificationsAPIPostNotificationsPreferencesRequest) ExposureLookalikeRegistered(exposureLookalikeRegistered string) NotificationsAPIPostNotificationsPreferencesRequest {
+	r.exposureLookalikeRegistered = &exposureLookalikeRegistered
+	return r
+}
+
+// Organization members: send \\\&quot;on\\\&quot; for email when a new open port is found, omit to switch it off
+func (r NotificationsAPIPostNotificationsPreferencesRequest) ExposureSurfaceGrew(exposureSurfaceGrew string) NotificationsAPIPostNotificationsPreferencesRequest {
+	r.exposureSurfaceGrew = &exposureSurfaceGrew
+	return r
+}
+
+// Organization members: send \\\&quot;on\\\&quot; for email when one of your organization&#39;s own locations no longer answers, omit to switch it off
+func (r NotificationsAPIPostNotificationsPreferencesRequest) LocationOffline(locationOffline string) NotificationsAPIPostNotificationsPreferencesRequest {
+	r.locationOffline = &locationOffline
+	return r
+}
+
+// Organization members: send \\\&quot;on\\\&quot; for email when one of your organization&#39;s own locations answers again, omit to switch it off
+func (r NotificationsAPIPostNotificationsPreferencesRequest) LocationOnline(locationOnline string) NotificationsAPIPostNotificationsPreferencesRequest {
+	r.locationOnline = &locationOnline
 	return r
 }
 
@@ -402,6 +460,18 @@ func (r NotificationsAPIPostNotificationsPreferencesRequest) OrgReportStatusChan
 // Organization members: send \\\&quot;on\\\&quot; for email on new reports to your programs, omit to switch it off
 func (r NotificationsAPIPostNotificationsPreferencesRequest) OrgReportSubmitted(orgReportSubmitted string) NotificationsAPIPostNotificationsPreferencesRequest {
 	r.orgReportSubmitted = &orgReportSubmitted
+	return r
+}
+
+// Organization members: send \\\&quot;on\\\&quot; for email when the DNS record that proves one of your domains goes missing, omit to switch it off
+func (r NotificationsAPIPostNotificationsPreferencesRequest) OrganizationDomainProofFailing(organizationDomainProofFailing string) NotificationsAPIPostNotificationsPreferencesRequest {
+	r.organizationDomainProofFailing = &organizationDomainProofFailing
+	return r
+}
+
+// Organization members: send \\\&quot;on\\\&quot; for email when the proof of one of your domains has ended, omit to switch it off
+func (r NotificationsAPIPostNotificationsPreferencesRequest) OrganizationDomainProofLost(organizationDomainProofLost string) NotificationsAPIPostNotificationsPreferencesRequest {
+	r.organizationDomainProofLost = &organizationDomainProofLost
 	return r
 }
 
@@ -506,6 +576,18 @@ func (a *NotificationsAPIService) PostNotificationsPreferencesExecute(r Notifica
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if r.availabilityCertificateExpiring != nil {
+		parameterAddToHeaderOrQuery(localVarFormParams, "availability_certificate_expiring", r.availabilityCertificateExpiring, "", "")
+	}
+	if r.availabilityDomainExpiring != nil {
+		parameterAddToHeaderOrQuery(localVarFormParams, "availability_domain_expiring", r.availabilityDomainExpiring, "", "")
+	}
+	if r.availabilityDown != nil {
+		parameterAddToHeaderOrQuery(localVarFormParams, "availability_down", r.availabilityDown, "", "")
+	}
+	if r.availabilityRecovered != nil {
+		parameterAddToHeaderOrQuery(localVarFormParams, "availability_recovered", r.availabilityRecovered, "", "")
+	}
 	if r.deliverableReleased != nil {
 		parameterAddToHeaderOrQuery(localVarFormParams, "deliverable_released", r.deliverableReleased, "", "")
 	}
@@ -514,6 +596,18 @@ func (a *NotificationsAPIService) PostNotificationsPreferencesExecute(r Notifica
 	}
 	if r.engagementStatusChanged != nil {
 		parameterAddToHeaderOrQuery(localVarFormParams, "engagement_status_changed", r.engagementStatusChanged, "", "")
+	}
+	if r.exposureLookalikeRegistered != nil {
+		parameterAddToHeaderOrQuery(localVarFormParams, "exposure_lookalike_registered", r.exposureLookalikeRegistered, "", "")
+	}
+	if r.exposureSurfaceGrew != nil {
+		parameterAddToHeaderOrQuery(localVarFormParams, "exposure_surface_grew", r.exposureSurfaceGrew, "", "")
+	}
+	if r.locationOffline != nil {
+		parameterAddToHeaderOrQuery(localVarFormParams, "location_offline", r.locationOffline, "", "")
+	}
+	if r.locationOnline != nil {
+		parameterAddToHeaderOrQuery(localVarFormParams, "location_online", r.locationOnline, "", "")
 	}
 	if r.orgReportAwaitingFeedback != nil {
 		parameterAddToHeaderOrQuery(localVarFormParams, "org_report_awaiting_feedback", r.orgReportAwaitingFeedback, "", "")
@@ -526,6 +620,12 @@ func (a *NotificationsAPIService) PostNotificationsPreferencesExecute(r Notifica
 	}
 	if r.orgReportSubmitted != nil {
 		parameterAddToHeaderOrQuery(localVarFormParams, "org_report_submitted", r.orgReportSubmitted, "", "")
+	}
+	if r.organizationDomainProofFailing != nil {
+		parameterAddToHeaderOrQuery(localVarFormParams, "organization_domain_proof_failing", r.organizationDomainProofFailing, "", "")
+	}
+	if r.organizationDomainProofLost != nil {
+		parameterAddToHeaderOrQuery(localVarFormParams, "organization_domain_proof_lost", r.organizationDomainProofLost, "", "")
 	}
 	if r.organizationJoinDecided != nil {
 		parameterAddToHeaderOrQuery(localVarFormParams, "organization_join_decided", r.organizationJoinDecided, "", "")

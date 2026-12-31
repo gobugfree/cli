@@ -206,7 +206,7 @@ Other parameters are passed through a pointer to a apiGetNotificationsPreference
 
 ## PostNotificationsPreferences
 
-> PostNotificationsPreferences(ctx).DeliverableReleased(deliverableReleased).EngagementRulesChanged(engagementRulesChanged).EngagementStatusChanged(engagementStatusChanged).OrgReportAwaitingFeedback(orgReportAwaitingFeedback).OrgReportCommentAdded(orgReportCommentAdded).OrgReportStatusChanged(orgReportStatusChanged).OrgReportSubmitted(orgReportSubmitted).OrganizationJoinDecided(organizationJoinDecided).OrganizationJoinRequested(organizationJoinRequested).ReportCommentAdded(reportCommentAdded).ReportInfoRequested(reportInfoRequested).ReportStatusChanged(reportStatusChanged).ScanReportPublished(scanReportPublished).UploadLinkReceived(uploadLinkReceived).VersionDecided(versionDecided).Execute()
+> PostNotificationsPreferences(ctx).AvailabilityCertificateExpiring(availabilityCertificateExpiring).AvailabilityDomainExpiring(availabilityDomainExpiring).AvailabilityDown(availabilityDown).AvailabilityRecovered(availabilityRecovered).DeliverableReleased(deliverableReleased).EngagementRulesChanged(engagementRulesChanged).EngagementStatusChanged(engagementStatusChanged).ExposureLookalikeRegistered(exposureLookalikeRegistered).ExposureSurfaceGrew(exposureSurfaceGrew).LocationOffline(locationOffline).LocationOnline(locationOnline).OrgReportAwaitingFeedback(orgReportAwaitingFeedback).OrgReportCommentAdded(orgReportCommentAdded).OrgReportStatusChanged(orgReportStatusChanged).OrgReportSubmitted(orgReportSubmitted).OrganizationDomainProofFailing(organizationDomainProofFailing).OrganizationDomainProofLost(organizationDomainProofLost).OrganizationJoinDecided(organizationJoinDecided).OrganizationJoinRequested(organizationJoinRequested).ReportCommentAdded(reportCommentAdded).ReportInfoRequested(reportInfoRequested).ReportStatusChanged(reportStatusChanged).ScanReportPublished(scanReportPublished).UploadLinkReceived(uploadLinkReceived).VersionDecided(versionDecided).Execute()
 
 Switch the user's email notifications per kind
 
@@ -223,13 +223,23 @@ import (
 )
 
 func main() {
+	availabilityCertificateExpiring := "availabilityCertificateExpiring_example" // string | Organization members: send \\\"on\\\" for email before a certificate ends that one of your availability checks sees, omit to switch it off (optional)
+	availabilityDomainExpiring := "availabilityDomainExpiring_example" // string | Organization members: send \\\"on\\\" for email before the registration of a domain ends that one of your availability checks watches, omit to switch it off (optional)
+	availabilityDown := "availabilityDown_example" // string | Organization members: send \\\"on\\\" for email when an availability check of your organization fails, omit to switch it off (optional)
+	availabilityRecovered := "availabilityRecovered_example" // string | Organization members: send \\\"on\\\" for email when an availability check answers again after an incident, omit to switch it off (optional)
 	deliverableReleased := "deliverableReleased_example" // string | Organization members: send \\\"on\\\" for email on released engagement deliverables, omit to switch it off (optional)
 	engagementRulesChanged := "engagementRulesChanged_example" // string | Send \\\"on\\\" for email on program rule changes, omit to switch it off (optional)
 	engagementStatusChanged := "engagementStatusChanged_example" // string | Send \\\"on\\\" for email on program status changes, omit to switch it off (optional)
+	exposureLookalikeRegistered := "exposureLookalikeRegistered_example" // string | Organization members: send \\\"on\\\" for email when a domain that is easily taken for one of yours is registered, omit to switch it off (optional)
+	exposureSurfaceGrew := "exposureSurfaceGrew_example" // string | Organization members: send \\\"on\\\" for email when a new open port is found, omit to switch it off (optional)
+	locationOffline := "locationOffline_example" // string | Organization members: send \\\"on\\\" for email when one of your organization's own locations no longer answers, omit to switch it off (optional)
+	locationOnline := "locationOnline_example" // string | Organization members: send \\\"on\\\" for email when one of your organization's own locations answers again, omit to switch it off (optional)
 	orgReportAwaitingFeedback := "orgReportAwaitingFeedback_example" // string | Organization members: send \\\"on\\\" for email on reports awaiting your decision, omit to switch it off (optional)
 	orgReportCommentAdded := "orgReportCommentAdded_example" // string | Organization members: send \\\"on\\\" for email on messages to you on program reports, omit to switch it off (optional)
 	orgReportStatusChanged := "orgReportStatusChanged_example" // string | Organization members: send \\\"on\\\" for email on status changes of program reports, omit to switch it off (optional)
 	orgReportSubmitted := "orgReportSubmitted_example" // string | Organization members: send \\\"on\\\" for email on new reports to your programs, omit to switch it off (optional)
+	organizationDomainProofFailing := "organizationDomainProofFailing_example" // string | Organization members: send \\\"on\\\" for email when the DNS record that proves one of your domains goes missing, omit to switch it off (optional)
+	organizationDomainProofLost := "organizationDomainProofLost_example" // string | Organization members: send \\\"on\\\" for email when the proof of one of your domains has ended, omit to switch it off (optional)
 	organizationJoinDecided := "organizationJoinDecided_example" // string | Send \\\"on\\\" for email on decisions on your requests to join an organization, omit to switch it off (optional)
 	organizationJoinRequested := "organizationJoinRequested_example" // string | Organization members: send \\\"on\\\" for email on join requests from your verified email domains, omit to switch it off (optional)
 	reportCommentAdded := "reportCommentAdded_example" // string | Send \\\"on\\\" for email on new report comments, omit to switch it off (optional)
@@ -241,7 +251,7 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	r, err := apiClient.NotificationsAPI.PostNotificationsPreferences(context.Background()).DeliverableReleased(deliverableReleased).EngagementRulesChanged(engagementRulesChanged).EngagementStatusChanged(engagementStatusChanged).OrgReportAwaitingFeedback(orgReportAwaitingFeedback).OrgReportCommentAdded(orgReportCommentAdded).OrgReportStatusChanged(orgReportStatusChanged).OrgReportSubmitted(orgReportSubmitted).OrganizationJoinDecided(organizationJoinDecided).OrganizationJoinRequested(organizationJoinRequested).ReportCommentAdded(reportCommentAdded).ReportInfoRequested(reportInfoRequested).ReportStatusChanged(reportStatusChanged).ScanReportPublished(scanReportPublished).UploadLinkReceived(uploadLinkReceived).VersionDecided(versionDecided).Execute()
+	r, err := apiClient.NotificationsAPI.PostNotificationsPreferences(context.Background()).AvailabilityCertificateExpiring(availabilityCertificateExpiring).AvailabilityDomainExpiring(availabilityDomainExpiring).AvailabilityDown(availabilityDown).AvailabilityRecovered(availabilityRecovered).DeliverableReleased(deliverableReleased).EngagementRulesChanged(engagementRulesChanged).EngagementStatusChanged(engagementStatusChanged).ExposureLookalikeRegistered(exposureLookalikeRegistered).ExposureSurfaceGrew(exposureSurfaceGrew).LocationOffline(locationOffline).LocationOnline(locationOnline).OrgReportAwaitingFeedback(orgReportAwaitingFeedback).OrgReportCommentAdded(orgReportCommentAdded).OrgReportStatusChanged(orgReportStatusChanged).OrgReportSubmitted(orgReportSubmitted).OrganizationDomainProofFailing(organizationDomainProofFailing).OrganizationDomainProofLost(organizationDomainProofLost).OrganizationJoinDecided(organizationJoinDecided).OrganizationJoinRequested(organizationJoinRequested).ReportCommentAdded(reportCommentAdded).ReportInfoRequested(reportInfoRequested).ReportStatusChanged(reportStatusChanged).ScanReportPublished(scanReportPublished).UploadLinkReceived(uploadLinkReceived).VersionDecided(versionDecided).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `NotificationsAPI.PostNotificationsPreferences``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -260,13 +270,23 @@ Other parameters are passed through a pointer to a apiPostNotificationsPreferenc
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
+ **availabilityCertificateExpiring** | **string** | Organization members: send \\\&quot;on\\\&quot; for email before a certificate ends that one of your availability checks sees, omit to switch it off | 
+ **availabilityDomainExpiring** | **string** | Organization members: send \\\&quot;on\\\&quot; for email before the registration of a domain ends that one of your availability checks watches, omit to switch it off | 
+ **availabilityDown** | **string** | Organization members: send \\\&quot;on\\\&quot; for email when an availability check of your organization fails, omit to switch it off | 
+ **availabilityRecovered** | **string** | Organization members: send \\\&quot;on\\\&quot; for email when an availability check answers again after an incident, omit to switch it off | 
  **deliverableReleased** | **string** | Organization members: send \\\&quot;on\\\&quot; for email on released engagement deliverables, omit to switch it off | 
  **engagementRulesChanged** | **string** | Send \\\&quot;on\\\&quot; for email on program rule changes, omit to switch it off | 
  **engagementStatusChanged** | **string** | Send \\\&quot;on\\\&quot; for email on program status changes, omit to switch it off | 
+ **exposureLookalikeRegistered** | **string** | Organization members: send \\\&quot;on\\\&quot; for email when a domain that is easily taken for one of yours is registered, omit to switch it off | 
+ **exposureSurfaceGrew** | **string** | Organization members: send \\\&quot;on\\\&quot; for email when a new open port is found, omit to switch it off | 
+ **locationOffline** | **string** | Organization members: send \\\&quot;on\\\&quot; for email when one of your organization&#39;s own locations no longer answers, omit to switch it off | 
+ **locationOnline** | **string** | Organization members: send \\\&quot;on\\\&quot; for email when one of your organization&#39;s own locations answers again, omit to switch it off | 
  **orgReportAwaitingFeedback** | **string** | Organization members: send \\\&quot;on\\\&quot; for email on reports awaiting your decision, omit to switch it off | 
  **orgReportCommentAdded** | **string** | Organization members: send \\\&quot;on\\\&quot; for email on messages to you on program reports, omit to switch it off | 
  **orgReportStatusChanged** | **string** | Organization members: send \\\&quot;on\\\&quot; for email on status changes of program reports, omit to switch it off | 
  **orgReportSubmitted** | **string** | Organization members: send \\\&quot;on\\\&quot; for email on new reports to your programs, omit to switch it off | 
+ **organizationDomainProofFailing** | **string** | Organization members: send \\\&quot;on\\\&quot; for email when the DNS record that proves one of your domains goes missing, omit to switch it off | 
+ **organizationDomainProofLost** | **string** | Organization members: send \\\&quot;on\\\&quot; for email when the proof of one of your domains has ended, omit to switch it off | 
  **organizationJoinDecided** | **string** | Send \\\&quot;on\\\&quot; for email on decisions on your requests to join an organization, omit to switch it off | 
  **organizationJoinRequested** | **string** | Organization members: send \\\&quot;on\\\&quot; for email on join requests from your verified email domains, omit to switch it off | 
  **reportCommentAdded** | **string** | Send \\\&quot;on\\\&quot; for email on new report comments, omit to switch it off | 

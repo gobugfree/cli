@@ -5994,6 +5994,34 @@
             "application/x-www-form-urlencoded": {
               "schema": {
                 "properties": {
+                  "availability_certificate_expiring": {
+                    "description": "Organization members: send \"on\" for email before a certificate ends that one of your availability checks sees, omit to switch it off",
+                    "enum": [
+                      "on"
+                    ],
+                    "type": "string"
+                  },
+                  "availability_domain_expiring": {
+                    "description": "Organization members: send \"on\" for email before the registration of a domain ends that one of your availability checks watches, omit to switch it off",
+                    "enum": [
+                      "on"
+                    ],
+                    "type": "string"
+                  },
+                  "availability_down": {
+                    "description": "Organization members: send \"on\" for email when an availability check of your organization fails, omit to switch it off",
+                    "enum": [
+                      "on"
+                    ],
+                    "type": "string"
+                  },
+                  "availability_recovered": {
+                    "description": "Organization members: send \"on\" for email when an availability check answers again after an incident, omit to switch it off",
+                    "enum": [
+                      "on"
+                    ],
+                    "type": "string"
+                  },
                   "deliverable_released": {
                     "description": "Organization members: send \"on\" for email on released engagement deliverables, omit to switch it off",
                     "enum": [
@@ -6010,6 +6038,34 @@
                   },
                   "engagement_status_changed": {
                     "description": "Send \"on\" for email on program status changes, omit to switch it off",
+                    "enum": [
+                      "on"
+                    ],
+                    "type": "string"
+                  },
+                  "exposure_lookalike_registered": {
+                    "description": "Organization members: send \"on\" for email when a domain that is easily taken for one of yours is registered, omit to switch it off",
+                    "enum": [
+                      "on"
+                    ],
+                    "type": "string"
+                  },
+                  "exposure_surface_grew": {
+                    "description": "Organization members: send \"on\" for email when a new open port is found, omit to switch it off",
+                    "enum": [
+                      "on"
+                    ],
+                    "type": "string"
+                  },
+                  "location_offline": {
+                    "description": "Organization members: send \"on\" for email when one of your organization's own locations no longer answers, omit to switch it off",
+                    "enum": [
+                      "on"
+                    ],
+                    "type": "string"
+                  },
+                  "location_online": {
+                    "description": "Organization members: send \"on\" for email when one of your organization's own locations answers again, omit to switch it off",
                     "enum": [
                       "on"
                     ],
@@ -6038,6 +6094,20 @@
                   },
                   "org_report_submitted": {
                     "description": "Organization members: send \"on\" for email on new reports to your programs, omit to switch it off",
+                    "enum": [
+                      "on"
+                    ],
+                    "type": "string"
+                  },
+                  "organization_domain_proof_failing": {
+                    "description": "Organization members: send \"on\" for email when the DNS record that proves one of your domains goes missing, omit to switch it off",
+                    "enum": [
+                      "on"
+                    ],
+                    "type": "string"
+                  },
+                  "organization_domain_proof_lost": {
+                    "description": "Organization members: send \"on\" for email when the proof of one of your domains has ended, omit to switch it off",
                     "enum": [
                       "on"
                     ],
