@@ -8283,6 +8283,12 @@ components:
           enum:
           - "on"
           type: string
+        scan_late_finding:
+          description: "Organization members: send \"on\" for email when a weakness\
+            \ showed after an extended scan had finished, omit to switch it off"
+          enum:
+          - "on"
+          type: string
         scan_report_published:
           description: "Organization members: send \"on\" for email on new scan reports,\
             \ omit to switch it off"

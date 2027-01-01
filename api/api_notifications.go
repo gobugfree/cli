@@ -374,6 +374,7 @@ type NotificationsAPIPostNotificationsPreferencesRequest struct {
 	reportInfoRequested *string
 	reportStatusChanged *string
 	scanFinished *string
+	scanLateFinding *string
 	scanReportPublished *string
 	scanSchedulePaused *string
 	scannerOutdated *string
@@ -549,6 +550,12 @@ func (r NotificationsAPIPostNotificationsPreferencesRequest) ScanFinished(scanFi
 	return r
 }
 
+// Organization members: send \\\&quot;on\\\&quot; for email when a weakness showed after an extended scan had finished, omit to switch it off
+func (r NotificationsAPIPostNotificationsPreferencesRequest) ScanLateFinding(scanLateFinding string) NotificationsAPIPostNotificationsPreferencesRequest {
+	r.scanLateFinding = &scanLateFinding
+	return r
+}
+
 // Organization members: send \\\&quot;on\\\&quot; for email on new scan reports, omit to switch it off
 func (r NotificationsAPIPostNotificationsPreferencesRequest) ScanReportPublished(scanReportPublished string) NotificationsAPIPostNotificationsPreferencesRequest {
 	r.scanReportPublished = &scanReportPublished
@@ -715,6 +722,9 @@ func (a *NotificationsAPIService) PostNotificationsPreferencesExecute(r Notifica
 	}
 	if r.scanFinished != nil {
 		parameterAddToHeaderOrQuery(localVarFormParams, "scan_finished", r.scanFinished, "", "")
+	}
+	if r.scanLateFinding != nil {
+		parameterAddToHeaderOrQuery(localVarFormParams, "scan_late_finding", r.scanLateFinding, "", "")
 	}
 	if r.scanReportPublished != nil {
 		parameterAddToHeaderOrQuery(localVarFormParams, "scan_report_published", r.scanReportPublished, "", "")
