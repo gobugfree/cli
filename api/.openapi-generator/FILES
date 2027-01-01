@@ -98,6 +98,10 @@ docs/MessageEmailPreference.md
 docs/MessageEmailPreferenceList.md
 docs/MessageNotification.md
 docs/MessageNotificationPage.md
+docs/MessagePushDevice.md
+docs/MessagePushDevices.md
+docs/MessagePushPreference.md
+docs/MessagePushPreferenceList.md
 docs/NotificationsAPI.md
 docs/OnboardingAPI.md
 docs/Organization.md
@@ -213,6 +217,10 @@ model_message_email_preference.go
 model_message_email_preference_list.go
 model_message_notification.go
 model_message_notification_page.go
+model_message_push_device.go
+model_message_push_devices.go
+model_message_push_preference.go
+model_message_push_preference_list.go
 model_organization.go
 model_organization_accepted_invitation.go
 model_organization_invitation.go

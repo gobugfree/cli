@@ -1877,7 +1877,8 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/MessageEmailPreferenceList"
-          description: The email switches
+          description: "The email switch of each kind, with its push switch beside\
+            \ it"
         default:
           content:
             application/json:
@@ -1905,6 +1906,150 @@ paths:
                 $ref: "#/components/schemas/Error"
           description: Error
       summary: Switch the user's email notifications per kind
+      tags:
+      - notifications
+  /notifications/push:
+    get:
+      operationId: getNotificationsPush
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessagePushDevices"
+          description: "The user's devices, never an endpoint or a key of one"
+        default:
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+          description: Error
+      summary: "The devices the user receives push messages on, and the key a browser\
+        \ subscribes with"
+      tags:
+      - notifications
+    post:
+      description: Takes the subscription a browser got from its push service. The
+        same endpoint again replaces its device. At most 10 devices per user.
+      operationId: postNotificationsPush
+      requestBody:
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: "#/components/schemas/postNotificationsPush_request"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessagePushDevice"
+          description: The device
+        default:
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+          description: Error
+      summary: Turn on push messages on a device
+      tags:
+      - notifications
+  /notifications/push/preferences:
+    post:
+      operationId: postNotificationsPushPreferences
+      requestBody:
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: "#/components/schemas/postNotificationsPreferences_request"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessagePushPreferenceList"
+          description: The push switches
+        default:
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+          description: Error
+      summary: Switch the user's push messages per kind
+      tags:
+      - notifications
+  /notifications/push/renew:
+    post:
+      description: "Takes the endpoints that ended since the platform last answered,\
+        \ at most 10, and the subscription the push service gave in their place. The\
+        \ device that holds one of them keeps its id and its name; 410 when the user\
+        \ has no such device, or the subscription was made for another public key\
+        \ than the platform's."
+      operationId: postNotificationsPushRenew
+      requestBody:
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: "#/components/schemas/postNotificationsPushRenew_request"
+        required: true
+      responses:
+        "200":
+          description: "JSON when the request accepts application/json, HTML otherwise."
+        default:
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+          description: Error
+      summary: Keep a push device whose browser got a new subscription
+      tags:
+      - notifications
+  /notifications/push/{subscription_id}/delete:
+    post:
+      operationId: postNotificationsPushDelete
+      parameters:
+      - explode: false
+        in: path
+        name: subscription_id
+        required: true
+        schema:
+          type: string
+        style: simple
+      responses:
+        "200":
+          description: "JSON when the request accepts application/json, HTML otherwise."
+        default:
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+          description: Error
+      summary: Remove one of the user's push devices; 404 for other users' devices
+      tags:
+      - notifications
+  /notifications/push/{subscription_id}/test:
+    post:
+      operationId: postNotificationsPushTest
+      parameters:
+      - explode: false
+        in: path
+        name: subscription_id
+        required: true
+        schema:
+          type: string
+        style: simple
+      responses:
+        "200":
+          description: "JSON when the request accepts application/json, HTML otherwise."
+        default:
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+          description: Error
+      summary: Send a test push message to one of the user's devices; refused within
+        a minute of the last
       tags:
       - notifications
   /notifications/read-all:
@@ -5979,6 +6124,7 @@ components:
         audience: audience
         email: true
         kind: kind
+        push: true
       properties:
         audience:
           type: string
@@ -5986,19 +6132,24 @@ components:
           type: boolean
         kind:
           type: string
+        push:
+          type: boolean
       required:
       - audience
       - email
       - kind
+      - push
     MessageEmailPreferenceList:
       example:
         items:
         - audience: audience
           email: true
           kind: kind
+          push: true
         - audience: audience
           email: true
           kind: kind
+          push: true
       properties:
         items:
           items:
@@ -6069,6 +6220,88 @@ components:
           default: null
         next:
           type: integer
+      required:
+      - items
+    MessagePushDevice:
+      example:
+        createdAt: 2000-01-23T04:56:07.000+00:00
+        id: 0
+        lastError: lastError
+        lastSent: 2000-01-23T04:56:07.000+00:00
+        name: name
+      properties:
+        createdAt:
+          format: date-time
+          type: string
+        id:
+          type: integer
+        lastError:
+          type: string
+        lastSent:
+          format: date-time
+          type: string
+        name:
+          type: string
+      required:
+      - createdAt
+      - id
+      - name
+    MessagePushDevices:
+      example:
+        items:
+        - createdAt: 2000-01-23T04:56:07.000+00:00
+          id: 0
+          lastError: lastError
+          lastSent: 2000-01-23T04:56:07.000+00:00
+          name: name
+        - createdAt: 2000-01-23T04:56:07.000+00:00
+          id: 0
+          lastError: lastError
+          lastSent: 2000-01-23T04:56:07.000+00:00
+          name: name
+        vapidPublicKey: vapidPublicKey
+      properties:
+        items:
+          items:
+            $ref: "#/components/schemas/MessagePushDevice"
+          type: array
+          default: null
+        vapidPublicKey:
+          type: string
+      required:
+      - items
+      - vapidPublicKey
+    MessagePushPreference:
+      example:
+        audience: audience
+        kind: kind
+        push: true
+      properties:
+        audience:
+          type: string
+        kind:
+          type: string
+        push:
+          type: boolean
+      required:
+      - audience
+      - kind
+      - push
+    MessagePushPreferenceList:
+      example:
+        items:
+        - audience: audience
+          kind: kind
+          push: true
+        - audience: audience
+          kind: kind
+          push: true
+      properties:
+        items:
+          items:
+            $ref: "#/components/schemas/MessagePushPreference"
+          type: array
+          default: null
       required:
       - items
     Organization:
@@ -8211,6 +8444,12 @@ components:
           enum:
           - "on"
           type: string
+        monthly_report_ready:
+          description: "Organization members: send \"on\" for email when the monthly\
+            \ report is ready, omit to switch it off"
+          enum:
+          - "on"
+          type: string
         org_report_awaiting_feedback:
           description: "Organization members: send \"on\" for email on reports awaiting\
             \ your decision, omit to switch it off"
@@ -8319,6 +8558,71 @@ components:
           enum:
           - "on"
           type: string
+        weekly_summary:
+          description: "Organization members: send \"on\" for the weekly security\
+            \ summary by email, omit to switch it off"
+          enum:
+          - "on"
+          type: string
+    postNotificationsPush_request:
+      properties:
+        auth:
+          maxLength: 100
+          minLength: 1
+          type: string
+        endpoint:
+          maxLength: 2048
+          minLength: 1
+          type: string
+        name:
+          maxLength: 100
+          minLength: 1
+          type: string
+        p256dh:
+          maxLength: 200
+          minLength: 1
+          type: string
+        vapidKey:
+          maxLength: 100
+          minLength: 1
+          type: string
+      required:
+      - auth
+      - endpoint
+      - name
+      - p256dh
+      - vapidKey
+    postNotificationsPushRenew_request:
+      properties:
+        auth:
+          maxLength: 100
+          minLength: 1
+          type: string
+        endpoint:
+          maxLength: 2048
+          minLength: 1
+          type: string
+        p256dh:
+          maxLength: 200
+          minLength: 1
+          type: string
+        replaces:
+          items:
+            type: string
+          maxItems: 10
+          minItems: 1
+          type: array
+          default: null
+        vapidKey:
+          maxLength: 100
+          minLength: 1
+          type: string
+      required:
+      - auth
+      - endpoint
+      - p256dh
+      - replaces
+      - vapidKey
     postOnboardingConduct_request:
       properties:
         accept:

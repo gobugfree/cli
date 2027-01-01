@@ -343,6 +343,111 @@ func (a *NotificationsAPIService) GetNotificationsPreferencesExecute(r Notificat
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type NotificationsAPIGetNotificationsPushRequest struct {
+	ctx context.Context
+	ApiService *NotificationsAPIService
+}
+
+func (r NotificationsAPIGetNotificationsPushRequest) Execute() (*MessagePushDevices, *http.Response, error) {
+	return r.ApiService.GetNotificationsPushExecute(r)
+}
+
+/*
+GetNotificationsPush The devices the user receives push messages on, and the key a browser subscribes with
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @return NotificationsAPIGetNotificationsPushRequest
+*/
+func (a *NotificationsAPIService) GetNotificationsPush(ctx context.Context) NotificationsAPIGetNotificationsPushRequest {
+	return NotificationsAPIGetNotificationsPushRequest{
+		ApiService: a,
+		ctx: ctx,
+	}
+}
+
+// Execute executes the request
+//  @return MessagePushDevices
+func (a *NotificationsAPIService) GetNotificationsPushExecute(r NotificationsAPIGetNotificationsPushRequest) (*MessagePushDevices, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *MessagePushDevices
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "NotificationsAPIService.GetNotificationsPush")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/notifications/push"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type NotificationsAPIPostNotificationsPreferencesRequest struct {
 	ctx context.Context
 	ApiService *NotificationsAPIService
@@ -362,6 +467,7 @@ type NotificationsAPIPostNotificationsPreferencesRequest struct {
 	githubStopped *string
 	locationOffline *string
 	locationOnline *string
+	monthlyReportReady *string
 	orgReportAwaitingFeedback *string
 	orgReportCommentAdded *string
 	orgReportStatusChanged *string
@@ -380,6 +486,7 @@ type NotificationsAPIPostNotificationsPreferencesRequest struct {
 	scannerOutdated *string
 	uploadLinkReceived *string
 	versionDecided *string
+	weeklySummary *string
 }
 
 // Organization members: send \\\&quot;on\\\&quot; for email before a certificate ends that one of your availability checks sees, omit to switch it off
@@ -475,6 +582,12 @@ func (r NotificationsAPIPostNotificationsPreferencesRequest) LocationOffline(loc
 // Organization members: send \\\&quot;on\\\&quot; for email when one of your organization&#39;s own locations answers again, omit to switch it off
 func (r NotificationsAPIPostNotificationsPreferencesRequest) LocationOnline(locationOnline string) NotificationsAPIPostNotificationsPreferencesRequest {
 	r.locationOnline = &locationOnline
+	return r
+}
+
+// Organization members: send \\\&quot;on\\\&quot; for email when the monthly report is ready, omit to switch it off
+func (r NotificationsAPIPostNotificationsPreferencesRequest) MonthlyReportReady(monthlyReportReady string) NotificationsAPIPostNotificationsPreferencesRequest {
+	r.monthlyReportReady = &monthlyReportReady
 	return r
 }
 
@@ -586,6 +699,12 @@ func (r NotificationsAPIPostNotificationsPreferencesRequest) VersionDecided(vers
 	return r
 }
 
+// Organization members: send \\\&quot;on\\\&quot; for the weekly security summary by email, omit to switch it off
+func (r NotificationsAPIPostNotificationsPreferencesRequest) WeeklySummary(weeklySummary string) NotificationsAPIPostNotificationsPreferencesRequest {
+	r.weeklySummary = &weeklySummary
+	return r
+}
+
 func (r NotificationsAPIPostNotificationsPreferencesRequest) Execute() (*http.Response, error) {
 	return r.ApiService.PostNotificationsPreferencesExecute(r)
 }
@@ -687,6 +806,9 @@ func (a *NotificationsAPIService) PostNotificationsPreferencesExecute(r Notifica
 	if r.locationOnline != nil {
 		parameterAddToHeaderOrQuery(localVarFormParams, "location_online", r.locationOnline, "", "")
 	}
+	if r.monthlyReportReady != nil {
+		parameterAddToHeaderOrQuery(localVarFormParams, "monthly_report_ready", r.monthlyReportReady, "", "")
+	}
 	if r.orgReportAwaitingFeedback != nil {
 		parameterAddToHeaderOrQuery(localVarFormParams, "org_report_awaiting_feedback", r.orgReportAwaitingFeedback, "", "")
 	}
@@ -740,6 +862,1033 @@ func (a *NotificationsAPIService) PostNotificationsPreferencesExecute(r Notifica
 	}
 	if r.versionDecided != nil {
 		parameterAddToHeaderOrQuery(localVarFormParams, "version_decided", r.versionDecided, "", "")
+	}
+	if r.weeklySummary != nil {
+		parameterAddToHeaderOrQuery(localVarFormParams, "weekly_summary", r.weeklySummary, "", "")
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+		return localVarHTTPResponse, newErr
+	}
+
+	return localVarHTTPResponse, nil
+}
+
+type NotificationsAPIPostNotificationsPushRequest struct {
+	ctx context.Context
+	ApiService *NotificationsAPIService
+	auth *string
+	endpoint *string
+	name *string
+	p256dh *string
+	vapidKey *string
+}
+
+func (r NotificationsAPIPostNotificationsPushRequest) Auth(auth string) NotificationsAPIPostNotificationsPushRequest {
+	r.auth = &auth
+	return r
+}
+
+func (r NotificationsAPIPostNotificationsPushRequest) Endpoint(endpoint string) NotificationsAPIPostNotificationsPushRequest {
+	r.endpoint = &endpoint
+	return r
+}
+
+func (r NotificationsAPIPostNotificationsPushRequest) Name(name string) NotificationsAPIPostNotificationsPushRequest {
+	r.name = &name
+	return r
+}
+
+func (r NotificationsAPIPostNotificationsPushRequest) P256dh(p256dh string) NotificationsAPIPostNotificationsPushRequest {
+	r.p256dh = &p256dh
+	return r
+}
+
+func (r NotificationsAPIPostNotificationsPushRequest) VapidKey(vapidKey string) NotificationsAPIPostNotificationsPushRequest {
+	r.vapidKey = &vapidKey
+	return r
+}
+
+func (r NotificationsAPIPostNotificationsPushRequest) Execute() (*MessagePushDevice, *http.Response, error) {
+	return r.ApiService.PostNotificationsPushExecute(r)
+}
+
+/*
+PostNotificationsPush Turn on push messages on a device
+
+Takes the subscription a browser got from its push service. The same endpoint again replaces its device. At most 10 devices per user.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @return NotificationsAPIPostNotificationsPushRequest
+*/
+func (a *NotificationsAPIService) PostNotificationsPush(ctx context.Context) NotificationsAPIPostNotificationsPushRequest {
+	return NotificationsAPIPostNotificationsPushRequest{
+		ApiService: a,
+		ctx: ctx,
+	}
+}
+
+// Execute executes the request
+//  @return MessagePushDevice
+func (a *NotificationsAPIService) PostNotificationsPushExecute(r NotificationsAPIPostNotificationsPushRequest) (*MessagePushDevice, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *MessagePushDevice
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "NotificationsAPIService.PostNotificationsPush")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/notifications/push"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.auth == nil {
+		return localVarReturnValue, nil, reportError("auth is required and must be specified")
+	}
+	if strlen(*r.auth) < 1 {
+		return localVarReturnValue, nil, reportError("auth must have at least 1 elements")
+	}
+	if strlen(*r.auth) > 100 {
+		return localVarReturnValue, nil, reportError("auth must have less than 100 elements")
+	}
+	if r.endpoint == nil {
+		return localVarReturnValue, nil, reportError("endpoint is required and must be specified")
+	}
+	if strlen(*r.endpoint) < 1 {
+		return localVarReturnValue, nil, reportError("endpoint must have at least 1 elements")
+	}
+	if strlen(*r.endpoint) > 2048 {
+		return localVarReturnValue, nil, reportError("endpoint must have less than 2048 elements")
+	}
+	if r.name == nil {
+		return localVarReturnValue, nil, reportError("name is required and must be specified")
+	}
+	if strlen(*r.name) < 1 {
+		return localVarReturnValue, nil, reportError("name must have at least 1 elements")
+	}
+	if strlen(*r.name) > 100 {
+		return localVarReturnValue, nil, reportError("name must have less than 100 elements")
+	}
+	if r.p256dh == nil {
+		return localVarReturnValue, nil, reportError("p256dh is required and must be specified")
+	}
+	if strlen(*r.p256dh) < 1 {
+		return localVarReturnValue, nil, reportError("p256dh must have at least 1 elements")
+	}
+	if strlen(*r.p256dh) > 200 {
+		return localVarReturnValue, nil, reportError("p256dh must have less than 200 elements")
+	}
+	if r.vapidKey == nil {
+		return localVarReturnValue, nil, reportError("vapidKey is required and must be specified")
+	}
+	if strlen(*r.vapidKey) < 1 {
+		return localVarReturnValue, nil, reportError("vapidKey must have at least 1 elements")
+	}
+	if strlen(*r.vapidKey) > 100 {
+		return localVarReturnValue, nil, reportError("vapidKey must have less than 100 elements")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/x-www-form-urlencoded"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	parameterAddToHeaderOrQuery(localVarFormParams, "auth", r.auth, "", "")
+	parameterAddToHeaderOrQuery(localVarFormParams, "endpoint", r.endpoint, "", "")
+	parameterAddToHeaderOrQuery(localVarFormParams, "name", r.name, "", "")
+	parameterAddToHeaderOrQuery(localVarFormParams, "p256dh", r.p256dh, "", "")
+	parameterAddToHeaderOrQuery(localVarFormParams, "vapidKey", r.vapidKey, "", "")
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type NotificationsAPIPostNotificationsPushDeleteRequest struct {
+	ctx context.Context
+	ApiService *NotificationsAPIService
+	subscriptionId string
+}
+
+func (r NotificationsAPIPostNotificationsPushDeleteRequest) Execute() (*http.Response, error) {
+	return r.ApiService.PostNotificationsPushDeleteExecute(r)
+}
+
+/*
+PostNotificationsPushDelete Remove one of the user's push devices; 404 for other users' devices
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param subscriptionId
+ @return NotificationsAPIPostNotificationsPushDeleteRequest
+*/
+func (a *NotificationsAPIService) PostNotificationsPushDelete(ctx context.Context, subscriptionId string) NotificationsAPIPostNotificationsPushDeleteRequest {
+	return NotificationsAPIPostNotificationsPushDeleteRequest{
+		ApiService: a,
+		ctx: ctx,
+		subscriptionId: subscriptionId,
+	}
+}
+
+// Execute executes the request
+func (a *NotificationsAPIService) PostNotificationsPushDeleteExecute(r NotificationsAPIPostNotificationsPushDeleteRequest) (*http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "NotificationsAPIService.PostNotificationsPushDelete")
+	if err != nil {
+		return nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/notifications/push/{subscription_id}/delete"
+	localVarPath = strings.Replace(localVarPath, "{"+"subscription_id"+"}", url.PathEscape(parameterValueToString(r.subscriptionId, "subscriptionId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+		return localVarHTTPResponse, newErr
+	}
+
+	return localVarHTTPResponse, nil
+}
+
+type NotificationsAPIPostNotificationsPushPreferencesRequest struct {
+	ctx context.Context
+	ApiService *NotificationsAPIService
+	availabilityCertificateExpiring *string
+	availabilityDomainExpiring *string
+	availabilityDown *string
+	availabilityRecovered *string
+	deliverableReleased *string
+	engagementRulesChanged *string
+	engagementStatusChanged *string
+	exposureLookalikeRegistered *string
+	exposureSubdomainsFound *string
+	exposureSurfaceGrew *string
+	findingsDueSoon *string
+	findingsExploited *string
+	findingsOverdue *string
+	githubStopped *string
+	locationOffline *string
+	locationOnline *string
+	monthlyReportReady *string
+	orgReportAwaitingFeedback *string
+	orgReportCommentAdded *string
+	orgReportStatusChanged *string
+	orgReportSubmitted *string
+	organizationDomainProofFailing *string
+	organizationDomainProofLost *string
+	organizationJoinDecided *string
+	organizationJoinRequested *string
+	reportCommentAdded *string
+	reportInfoRequested *string
+	reportStatusChanged *string
+	scanFinished *string
+	scanLateFinding *string
+	scanReportPublished *string
+	scanSchedulePaused *string
+	scannerOutdated *string
+	uploadLinkReceived *string
+	versionDecided *string
+	weeklySummary *string
+}
+
+// Organization members: send \\\&quot;on\\\&quot; for email before a certificate ends that one of your availability checks sees, omit to switch it off
+func (r NotificationsAPIPostNotificationsPushPreferencesRequest) AvailabilityCertificateExpiring(availabilityCertificateExpiring string) NotificationsAPIPostNotificationsPushPreferencesRequest {
+	r.availabilityCertificateExpiring = &availabilityCertificateExpiring
+	return r
+}
+
+// Organization members: send \\\&quot;on\\\&quot; for email before the registration of a domain ends that one of your availability checks watches, omit to switch it off
+func (r NotificationsAPIPostNotificationsPushPreferencesRequest) AvailabilityDomainExpiring(availabilityDomainExpiring string) NotificationsAPIPostNotificationsPushPreferencesRequest {
+	r.availabilityDomainExpiring = &availabilityDomainExpiring
+	return r
+}
+
+// Organization members: send \\\&quot;on\\\&quot; for email when an availability check of your organization fails, omit to switch it off
+func (r NotificationsAPIPostNotificationsPushPreferencesRequest) AvailabilityDown(availabilityDown string) NotificationsAPIPostNotificationsPushPreferencesRequest {
+	r.availabilityDown = &availabilityDown
+	return r
+}
+
+// Organization members: send \\\&quot;on\\\&quot; for email when an availability check answers again after an incident, omit to switch it off
+func (r NotificationsAPIPostNotificationsPushPreferencesRequest) AvailabilityRecovered(availabilityRecovered string) NotificationsAPIPostNotificationsPushPreferencesRequest {
+	r.availabilityRecovered = &availabilityRecovered
+	return r
+}
+
+// Organization members: send \\\&quot;on\\\&quot; for email on released engagement deliverables, omit to switch it off
+func (r NotificationsAPIPostNotificationsPushPreferencesRequest) DeliverableReleased(deliverableReleased string) NotificationsAPIPostNotificationsPushPreferencesRequest {
+	r.deliverableReleased = &deliverableReleased
+	return r
+}
+
+// Send \\\&quot;on\\\&quot; for email on program rule changes, omit to switch it off
+func (r NotificationsAPIPostNotificationsPushPreferencesRequest) EngagementRulesChanged(engagementRulesChanged string) NotificationsAPIPostNotificationsPushPreferencesRequest {
+	r.engagementRulesChanged = &engagementRulesChanged
+	return r
+}
+
+// Send \\\&quot;on\\\&quot; for email on program status changes, omit to switch it off
+func (r NotificationsAPIPostNotificationsPushPreferencesRequest) EngagementStatusChanged(engagementStatusChanged string) NotificationsAPIPostNotificationsPushPreferencesRequest {
+	r.engagementStatusChanged = &engagementStatusChanged
+	return r
+}
+
+// Organization members: send \\\&quot;on\\\&quot; for email when a domain that is easily taken for one of yours is registered, omit to switch it off
+func (r NotificationsAPIPostNotificationsPushPreferencesRequest) ExposureLookalikeRegistered(exposureLookalikeRegistered string) NotificationsAPIPostNotificationsPushPreferencesRequest {
+	r.exposureLookalikeRegistered = &exposureLookalikeRegistered
+	return r
+}
+
+// Organization members: send \\\&quot;on\\\&quot; for email when a subdomain that was not listed before is found, omit to switch it off
+func (r NotificationsAPIPostNotificationsPushPreferencesRequest) ExposureSubdomainsFound(exposureSubdomainsFound string) NotificationsAPIPostNotificationsPushPreferencesRequest {
+	r.exposureSubdomainsFound = &exposureSubdomainsFound
+	return r
+}
+
+// Organization members: send \\\&quot;on\\\&quot; for email when a new open port or a subdomain that can be taken over is found, omit to switch it off
+func (r NotificationsAPIPostNotificationsPushPreferencesRequest) ExposureSurfaceGrew(exposureSurfaceGrew string) NotificationsAPIPostNotificationsPushPreferencesRequest {
+	r.exposureSurfaceGrew = &exposureSurfaceGrew
+	return r
+}
+
+// Organization members: send \\\&quot;on\\\&quot; for email when open findings are due in the next days, omit to switch it off
+func (r NotificationsAPIPostNotificationsPushPreferencesRequest) FindingsDueSoon(findingsDueSoon string) NotificationsAPIPostNotificationsPushPreferencesRequest {
+	r.findingsDueSoon = &findingsDueSoon
+	return r
+}
+
+// Organization members: send \\\&quot;on\\\&quot; for email when the vulnerability behind an open finding is known to be exploited, omit to switch it off
+func (r NotificationsAPIPostNotificationsPushPreferencesRequest) FindingsExploited(findingsExploited string) NotificationsAPIPostNotificationsPushPreferencesRequest {
+	r.findingsExploited = &findingsExploited
+	return r
+}
+
+// Organization members: send \\\&quot;on\\\&quot; for email when the deadline of open findings has passed, omit to switch it off
+func (r NotificationsAPIPostNotificationsPushPreferencesRequest) FindingsOverdue(findingsOverdue string) NotificationsAPIPostNotificationsPushPreferencesRequest {
+	r.findingsOverdue = &findingsOverdue
+	return r
+}
+
+// Organization administrators: send \\\&quot;on\\\&quot; for email when a connected GitHub repository takes no issues any more, omit to switch it off
+func (r NotificationsAPIPostNotificationsPushPreferencesRequest) GithubStopped(githubStopped string) NotificationsAPIPostNotificationsPushPreferencesRequest {
+	r.githubStopped = &githubStopped
+	return r
+}
+
+// Organization members: send \\\&quot;on\\\&quot; for email when one of your organization&#39;s own locations no longer answers, omit to switch it off
+func (r NotificationsAPIPostNotificationsPushPreferencesRequest) LocationOffline(locationOffline string) NotificationsAPIPostNotificationsPushPreferencesRequest {
+	r.locationOffline = &locationOffline
+	return r
+}
+
+// Organization members: send \\\&quot;on\\\&quot; for email when one of your organization&#39;s own locations answers again, omit to switch it off
+func (r NotificationsAPIPostNotificationsPushPreferencesRequest) LocationOnline(locationOnline string) NotificationsAPIPostNotificationsPushPreferencesRequest {
+	r.locationOnline = &locationOnline
+	return r
+}
+
+// Organization members: send \\\&quot;on\\\&quot; for email when the monthly report is ready, omit to switch it off
+func (r NotificationsAPIPostNotificationsPushPreferencesRequest) MonthlyReportReady(monthlyReportReady string) NotificationsAPIPostNotificationsPushPreferencesRequest {
+	r.monthlyReportReady = &monthlyReportReady
+	return r
+}
+
+// Organization members: send \\\&quot;on\\\&quot; for email on reports awaiting your decision, omit to switch it off
+func (r NotificationsAPIPostNotificationsPushPreferencesRequest) OrgReportAwaitingFeedback(orgReportAwaitingFeedback string) NotificationsAPIPostNotificationsPushPreferencesRequest {
+	r.orgReportAwaitingFeedback = &orgReportAwaitingFeedback
+	return r
+}
+
+// Organization members: send \\\&quot;on\\\&quot; for email on messages to you on program reports, omit to switch it off
+func (r NotificationsAPIPostNotificationsPushPreferencesRequest) OrgReportCommentAdded(orgReportCommentAdded string) NotificationsAPIPostNotificationsPushPreferencesRequest {
+	r.orgReportCommentAdded = &orgReportCommentAdded
+	return r
+}
+
+// Organization members: send \\\&quot;on\\\&quot; for email on status changes of program reports, omit to switch it off
+func (r NotificationsAPIPostNotificationsPushPreferencesRequest) OrgReportStatusChanged(orgReportStatusChanged string) NotificationsAPIPostNotificationsPushPreferencesRequest {
+	r.orgReportStatusChanged = &orgReportStatusChanged
+	return r
+}
+
+// Organization members: send \\\&quot;on\\\&quot; for email on new reports to your programs, omit to switch it off
+func (r NotificationsAPIPostNotificationsPushPreferencesRequest) OrgReportSubmitted(orgReportSubmitted string) NotificationsAPIPostNotificationsPushPreferencesRequest {
+	r.orgReportSubmitted = &orgReportSubmitted
+	return r
+}
+
+// Organization members: send \\\&quot;on\\\&quot; for email when the DNS record that proves one of your domains goes missing, omit to switch it off
+func (r NotificationsAPIPostNotificationsPushPreferencesRequest) OrganizationDomainProofFailing(organizationDomainProofFailing string) NotificationsAPIPostNotificationsPushPreferencesRequest {
+	r.organizationDomainProofFailing = &organizationDomainProofFailing
+	return r
+}
+
+// Organization members: send \\\&quot;on\\\&quot; for email when the proof of one of your domains has ended, omit to switch it off
+func (r NotificationsAPIPostNotificationsPushPreferencesRequest) OrganizationDomainProofLost(organizationDomainProofLost string) NotificationsAPIPostNotificationsPushPreferencesRequest {
+	r.organizationDomainProofLost = &organizationDomainProofLost
+	return r
+}
+
+// Send \\\&quot;on\\\&quot; for email on decisions on your requests to join an organization, omit to switch it off
+func (r NotificationsAPIPostNotificationsPushPreferencesRequest) OrganizationJoinDecided(organizationJoinDecided string) NotificationsAPIPostNotificationsPushPreferencesRequest {
+	r.organizationJoinDecided = &organizationJoinDecided
+	return r
+}
+
+// Organization members: send \\\&quot;on\\\&quot; for email on join requests from your verified email domains, omit to switch it off
+func (r NotificationsAPIPostNotificationsPushPreferencesRequest) OrganizationJoinRequested(organizationJoinRequested string) NotificationsAPIPostNotificationsPushPreferencesRequest {
+	r.organizationJoinRequested = &organizationJoinRequested
+	return r
+}
+
+// Send \\\&quot;on\\\&quot; for email on new report comments, omit to switch it off
+func (r NotificationsAPIPostNotificationsPushPreferencesRequest) ReportCommentAdded(reportCommentAdded string) NotificationsAPIPostNotificationsPushPreferencesRequest {
+	r.reportCommentAdded = &reportCommentAdded
+	return r
+}
+
+// Send \\\&quot;on\\\&quot; for email on information requests, omit to switch it off
+func (r NotificationsAPIPostNotificationsPushPreferencesRequest) ReportInfoRequested(reportInfoRequested string) NotificationsAPIPostNotificationsPushPreferencesRequest {
+	r.reportInfoRequested = &reportInfoRequested
+	return r
+}
+
+// Send \\\&quot;on\\\&quot; for email on report status changes, omit to switch it off
+func (r NotificationsAPIPostNotificationsPushPreferencesRequest) ReportStatusChanged(reportStatusChanged string) NotificationsAPIPostNotificationsPushPreferencesRequest {
+	r.reportStatusChanged = &reportStatusChanged
+	return r
+}
+
+// Organization members: send \\\&quot;on\\\&quot; for email when a scan of an asset has finished, omit to switch it off
+func (r NotificationsAPIPostNotificationsPushPreferencesRequest) ScanFinished(scanFinished string) NotificationsAPIPostNotificationsPushPreferencesRequest {
+	r.scanFinished = &scanFinished
+	return r
+}
+
+// Organization members: send \\\&quot;on\\\&quot; for email when a weakness showed after an extended scan had finished, omit to switch it off
+func (r NotificationsAPIPostNotificationsPushPreferencesRequest) ScanLateFinding(scanLateFinding string) NotificationsAPIPostNotificationsPushPreferencesRequest {
+	r.scanLateFinding = &scanLateFinding
+	return r
+}
+
+// Organization members: send \\\&quot;on\\\&quot; for email on new scan reports, omit to switch it off
+func (r NotificationsAPIPostNotificationsPushPreferencesRequest) ScanReportPublished(scanReportPublished string) NotificationsAPIPostNotificationsPushPreferencesRequest {
+	r.scanReportPublished = &scanReportPublished
+	return r
+}
+
+// Organization administrators: send \\\&quot;on\\\&quot; for email when the planned scans of an asset are paused, omit to switch it off
+func (r NotificationsAPIPostNotificationsPushPreferencesRequest) ScanSchedulePaused(scanSchedulePaused string) NotificationsAPIPostNotificationsPushPreferencesRequest {
+	r.scanSchedulePaused = &scanSchedulePaused
+	return r
+}
+
+// Organization members: send \\\&quot;on\\\&quot; for email when one of your organization&#39;s own scanners needs an update, omit to switch it off
+func (r NotificationsAPIPostNotificationsPushPreferencesRequest) ScannerOutdated(scannerOutdated string) NotificationsAPIPostNotificationsPushPreferencesRequest {
+	r.scannerOutdated = &scannerOutdated
+	return r
+}
+
+// Organization members: send \\\&quot;on\\\&quot; for email on files that arrive through your upload links, omit to switch it off
+func (r NotificationsAPIPostNotificationsPushPreferencesRequest) UploadLinkReceived(uploadLinkReceived string) NotificationsAPIPostNotificationsPushPreferencesRequest {
+	r.uploadLinkReceived = &uploadLinkReceived
+	return r
+}
+
+// Send \\\&quot;on\\\&quot; for email on content review decisions (a program, the organization profile, an asset), omit to switch it off
+func (r NotificationsAPIPostNotificationsPushPreferencesRequest) VersionDecided(versionDecided string) NotificationsAPIPostNotificationsPushPreferencesRequest {
+	r.versionDecided = &versionDecided
+	return r
+}
+
+// Organization members: send \\\&quot;on\\\&quot; for the weekly security summary by email, omit to switch it off
+func (r NotificationsAPIPostNotificationsPushPreferencesRequest) WeeklySummary(weeklySummary string) NotificationsAPIPostNotificationsPushPreferencesRequest {
+	r.weeklySummary = &weeklySummary
+	return r
+}
+
+func (r NotificationsAPIPostNotificationsPushPreferencesRequest) Execute() (*MessagePushPreferenceList, *http.Response, error) {
+	return r.ApiService.PostNotificationsPushPreferencesExecute(r)
+}
+
+/*
+PostNotificationsPushPreferences Switch the user's push messages per kind
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @return NotificationsAPIPostNotificationsPushPreferencesRequest
+*/
+func (a *NotificationsAPIService) PostNotificationsPushPreferences(ctx context.Context) NotificationsAPIPostNotificationsPushPreferencesRequest {
+	return NotificationsAPIPostNotificationsPushPreferencesRequest{
+		ApiService: a,
+		ctx: ctx,
+	}
+}
+
+// Execute executes the request
+//  @return MessagePushPreferenceList
+func (a *NotificationsAPIService) PostNotificationsPushPreferencesExecute(r NotificationsAPIPostNotificationsPushPreferencesRequest) (*MessagePushPreferenceList, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *MessagePushPreferenceList
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "NotificationsAPIService.PostNotificationsPushPreferences")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/notifications/push/preferences"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/x-www-form-urlencoded"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.availabilityCertificateExpiring != nil {
+		parameterAddToHeaderOrQuery(localVarFormParams, "availability_certificate_expiring", r.availabilityCertificateExpiring, "", "")
+	}
+	if r.availabilityDomainExpiring != nil {
+		parameterAddToHeaderOrQuery(localVarFormParams, "availability_domain_expiring", r.availabilityDomainExpiring, "", "")
+	}
+	if r.availabilityDown != nil {
+		parameterAddToHeaderOrQuery(localVarFormParams, "availability_down", r.availabilityDown, "", "")
+	}
+	if r.availabilityRecovered != nil {
+		parameterAddToHeaderOrQuery(localVarFormParams, "availability_recovered", r.availabilityRecovered, "", "")
+	}
+	if r.deliverableReleased != nil {
+		parameterAddToHeaderOrQuery(localVarFormParams, "deliverable_released", r.deliverableReleased, "", "")
+	}
+	if r.engagementRulesChanged != nil {
+		parameterAddToHeaderOrQuery(localVarFormParams, "engagement_rules_changed", r.engagementRulesChanged, "", "")
+	}
+	if r.engagementStatusChanged != nil {
+		parameterAddToHeaderOrQuery(localVarFormParams, "engagement_status_changed", r.engagementStatusChanged, "", "")
+	}
+	if r.exposureLookalikeRegistered != nil {
+		parameterAddToHeaderOrQuery(localVarFormParams, "exposure_lookalike_registered", r.exposureLookalikeRegistered, "", "")
+	}
+	if r.exposureSubdomainsFound != nil {
+		parameterAddToHeaderOrQuery(localVarFormParams, "exposure_subdomains_found", r.exposureSubdomainsFound, "", "")
+	}
+	if r.exposureSurfaceGrew != nil {
+		parameterAddToHeaderOrQuery(localVarFormParams, "exposure_surface_grew", r.exposureSurfaceGrew, "", "")
+	}
+	if r.findingsDueSoon != nil {
+		parameterAddToHeaderOrQuery(localVarFormParams, "findings_due_soon", r.findingsDueSoon, "", "")
+	}
+	if r.findingsExploited != nil {
+		parameterAddToHeaderOrQuery(localVarFormParams, "findings_exploited", r.findingsExploited, "", "")
+	}
+	if r.findingsOverdue != nil {
+		parameterAddToHeaderOrQuery(localVarFormParams, "findings_overdue", r.findingsOverdue, "", "")
+	}
+	if r.githubStopped != nil {
+		parameterAddToHeaderOrQuery(localVarFormParams, "github_stopped", r.githubStopped, "", "")
+	}
+	if r.locationOffline != nil {
+		parameterAddToHeaderOrQuery(localVarFormParams, "location_offline", r.locationOffline, "", "")
+	}
+	if r.locationOnline != nil {
+		parameterAddToHeaderOrQuery(localVarFormParams, "location_online", r.locationOnline, "", "")
+	}
+	if r.monthlyReportReady != nil {
+		parameterAddToHeaderOrQuery(localVarFormParams, "monthly_report_ready", r.monthlyReportReady, "", "")
+	}
+	if r.orgReportAwaitingFeedback != nil {
+		parameterAddToHeaderOrQuery(localVarFormParams, "org_report_awaiting_feedback", r.orgReportAwaitingFeedback, "", "")
+	}
+	if r.orgReportCommentAdded != nil {
+		parameterAddToHeaderOrQuery(localVarFormParams, "org_report_comment_added", r.orgReportCommentAdded, "", "")
+	}
+	if r.orgReportStatusChanged != nil {
+		parameterAddToHeaderOrQuery(localVarFormParams, "org_report_status_changed", r.orgReportStatusChanged, "", "")
+	}
+	if r.orgReportSubmitted != nil {
+		parameterAddToHeaderOrQuery(localVarFormParams, "org_report_submitted", r.orgReportSubmitted, "", "")
+	}
+	if r.organizationDomainProofFailing != nil {
+		parameterAddToHeaderOrQuery(localVarFormParams, "organization_domain_proof_failing", r.organizationDomainProofFailing, "", "")
+	}
+	if r.organizationDomainProofLost != nil {
+		parameterAddToHeaderOrQuery(localVarFormParams, "organization_domain_proof_lost", r.organizationDomainProofLost, "", "")
+	}
+	if r.organizationJoinDecided != nil {
+		parameterAddToHeaderOrQuery(localVarFormParams, "organization_join_decided", r.organizationJoinDecided, "", "")
+	}
+	if r.organizationJoinRequested != nil {
+		parameterAddToHeaderOrQuery(localVarFormParams, "organization_join_requested", r.organizationJoinRequested, "", "")
+	}
+	if r.reportCommentAdded != nil {
+		parameterAddToHeaderOrQuery(localVarFormParams, "report_comment_added", r.reportCommentAdded, "", "")
+	}
+	if r.reportInfoRequested != nil {
+		parameterAddToHeaderOrQuery(localVarFormParams, "report_info_requested", r.reportInfoRequested, "", "")
+	}
+	if r.reportStatusChanged != nil {
+		parameterAddToHeaderOrQuery(localVarFormParams, "report_status_changed", r.reportStatusChanged, "", "")
+	}
+	if r.scanFinished != nil {
+		parameterAddToHeaderOrQuery(localVarFormParams, "scan_finished", r.scanFinished, "", "")
+	}
+	if r.scanLateFinding != nil {
+		parameterAddToHeaderOrQuery(localVarFormParams, "scan_late_finding", r.scanLateFinding, "", "")
+	}
+	if r.scanReportPublished != nil {
+		parameterAddToHeaderOrQuery(localVarFormParams, "scan_report_published", r.scanReportPublished, "", "")
+	}
+	if r.scanSchedulePaused != nil {
+		parameterAddToHeaderOrQuery(localVarFormParams, "scan_schedule_paused", r.scanSchedulePaused, "", "")
+	}
+	if r.scannerOutdated != nil {
+		parameterAddToHeaderOrQuery(localVarFormParams, "scanner_outdated", r.scannerOutdated, "", "")
+	}
+	if r.uploadLinkReceived != nil {
+		parameterAddToHeaderOrQuery(localVarFormParams, "upload_link_received", r.uploadLinkReceived, "", "")
+	}
+	if r.versionDecided != nil {
+		parameterAddToHeaderOrQuery(localVarFormParams, "version_decided", r.versionDecided, "", "")
+	}
+	if r.weeklySummary != nil {
+		parameterAddToHeaderOrQuery(localVarFormParams, "weekly_summary", r.weeklySummary, "", "")
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type NotificationsAPIPostNotificationsPushRenewRequest struct {
+	ctx context.Context
+	ApiService *NotificationsAPIService
+	auth *string
+	endpoint *string
+	p256dh *string
+	replaces *[]string
+	vapidKey *string
+}
+
+func (r NotificationsAPIPostNotificationsPushRenewRequest) Auth(auth string) NotificationsAPIPostNotificationsPushRenewRequest {
+	r.auth = &auth
+	return r
+}
+
+func (r NotificationsAPIPostNotificationsPushRenewRequest) Endpoint(endpoint string) NotificationsAPIPostNotificationsPushRenewRequest {
+	r.endpoint = &endpoint
+	return r
+}
+
+func (r NotificationsAPIPostNotificationsPushRenewRequest) P256dh(p256dh string) NotificationsAPIPostNotificationsPushRenewRequest {
+	r.p256dh = &p256dh
+	return r
+}
+
+func (r NotificationsAPIPostNotificationsPushRenewRequest) Replaces(replaces []string) NotificationsAPIPostNotificationsPushRenewRequest {
+	r.replaces = &replaces
+	return r
+}
+
+func (r NotificationsAPIPostNotificationsPushRenewRequest) VapidKey(vapidKey string) NotificationsAPIPostNotificationsPushRenewRequest {
+	r.vapidKey = &vapidKey
+	return r
+}
+
+func (r NotificationsAPIPostNotificationsPushRenewRequest) Execute() (*http.Response, error) {
+	return r.ApiService.PostNotificationsPushRenewExecute(r)
+}
+
+/*
+PostNotificationsPushRenew Keep a push device whose browser got a new subscription
+
+Takes the endpoints that ended since the platform last answered, at most 10, and the subscription the push service gave in their place. The device that holds one of them keeps its id and its name; 410 when the user has no such device, or the subscription was made for another public key than the platform's.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @return NotificationsAPIPostNotificationsPushRenewRequest
+*/
+func (a *NotificationsAPIService) PostNotificationsPushRenew(ctx context.Context) NotificationsAPIPostNotificationsPushRenewRequest {
+	return NotificationsAPIPostNotificationsPushRenewRequest{
+		ApiService: a,
+		ctx: ctx,
+	}
+}
+
+// Execute executes the request
+func (a *NotificationsAPIService) PostNotificationsPushRenewExecute(r NotificationsAPIPostNotificationsPushRenewRequest) (*http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "NotificationsAPIService.PostNotificationsPushRenew")
+	if err != nil {
+		return nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/notifications/push/renew"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.auth == nil {
+		return nil, reportError("auth is required and must be specified")
+	}
+	if strlen(*r.auth) < 1 {
+		return nil, reportError("auth must have at least 1 elements")
+	}
+	if strlen(*r.auth) > 100 {
+		return nil, reportError("auth must have less than 100 elements")
+	}
+	if r.endpoint == nil {
+		return nil, reportError("endpoint is required and must be specified")
+	}
+	if strlen(*r.endpoint) < 1 {
+		return nil, reportError("endpoint must have at least 1 elements")
+	}
+	if strlen(*r.endpoint) > 2048 {
+		return nil, reportError("endpoint must have less than 2048 elements")
+	}
+	if r.p256dh == nil {
+		return nil, reportError("p256dh is required and must be specified")
+	}
+	if strlen(*r.p256dh) < 1 {
+		return nil, reportError("p256dh must have at least 1 elements")
+	}
+	if strlen(*r.p256dh) > 200 {
+		return nil, reportError("p256dh must have less than 200 elements")
+	}
+	if r.replaces == nil {
+		return nil, reportError("replaces is required and must be specified")
+	}
+	if len(*r.replaces) < 1 {
+		return nil, reportError("replaces must have at least 1 elements")
+	}
+	if len(*r.replaces) > 10 {
+		return nil, reportError("replaces must have less than 10 elements")
+	}
+	if r.vapidKey == nil {
+		return nil, reportError("vapidKey is required and must be specified")
+	}
+	if strlen(*r.vapidKey) < 1 {
+		return nil, reportError("vapidKey must have at least 1 elements")
+	}
+	if strlen(*r.vapidKey) > 100 {
+		return nil, reportError("vapidKey must have less than 100 elements")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/x-www-form-urlencoded"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	parameterAddToHeaderOrQuery(localVarFormParams, "auth", r.auth, "", "")
+	parameterAddToHeaderOrQuery(localVarFormParams, "endpoint", r.endpoint, "", "")
+	parameterAddToHeaderOrQuery(localVarFormParams, "p256dh", r.p256dh, "", "")
+	parameterAddToHeaderOrQuery(localVarFormParams, "replaces", r.replaces, "", "csv")
+	parameterAddToHeaderOrQuery(localVarFormParams, "vapidKey", r.vapidKey, "", "")
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+		return localVarHTTPResponse, newErr
+	}
+
+	return localVarHTTPResponse, nil
+}
+
+type NotificationsAPIPostNotificationsPushTestRequest struct {
+	ctx context.Context
+	ApiService *NotificationsAPIService
+	subscriptionId string
+}
+
+func (r NotificationsAPIPostNotificationsPushTestRequest) Execute() (*http.Response, error) {
+	return r.ApiService.PostNotificationsPushTestExecute(r)
+}
+
+/*
+PostNotificationsPushTest Send a test push message to one of the user's devices; refused within a minute of the last
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param subscriptionId
+ @return NotificationsAPIPostNotificationsPushTestRequest
+*/
+func (a *NotificationsAPIService) PostNotificationsPushTest(ctx context.Context, subscriptionId string) NotificationsAPIPostNotificationsPushTestRequest {
+	return NotificationsAPIPostNotificationsPushTestRequest{
+		ApiService: a,
+		ctx: ctx,
+		subscriptionId: subscriptionId,
+	}
+}
+
+// Execute executes the request
+func (a *NotificationsAPIService) PostNotificationsPushTestExecute(r NotificationsAPIPostNotificationsPushTestRequest) (*http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "NotificationsAPIService.PostNotificationsPushTest")
+	if err != nil {
+		return nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/notifications/push/{subscription_id}/test"
+	localVarPath = strings.Replace(localVarPath, "{"+"subscription_id"+"}", url.PathEscape(parameterValueToString(r.subscriptionId, "subscriptionId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {

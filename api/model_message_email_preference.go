@@ -23,6 +23,7 @@ type MessageEmailPreference struct {
 	Audience string `json:"audience"`
 	Email bool `json:"email"`
 	Kind string `json:"kind"`
+	Push bool `json:"push"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -32,11 +33,12 @@ type _MessageEmailPreference MessageEmailPreference
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewMessageEmailPreference(audience string, email bool, kind string) *MessageEmailPreference {
+func NewMessageEmailPreference(audience string, email bool, kind string, push bool) *MessageEmailPreference {
 	this := MessageEmailPreference{}
 	this.Audience = audience
 	this.Email = email
 	this.Kind = kind
+	this.Push = push
 	return &this
 }
 
@@ -120,6 +122,30 @@ func (o *MessageEmailPreference) SetKind(v string) {
 	o.Kind = v
 }
 
+// GetPush returns the Push field value
+func (o *MessageEmailPreference) GetPush() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.Push
+}
+
+// GetPushOk returns a tuple with the Push field value
+// and a boolean to check if the value has been set.
+func (o *MessageEmailPreference) GetPushOk() (*bool, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Push, true
+}
+
+// SetPush sets field value
+func (o *MessageEmailPreference) SetPush(v bool) {
+	o.Push = v
+}
+
 func (o MessageEmailPreference) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -133,6 +159,7 @@ func (o MessageEmailPreference) ToMap() (map[string]interface{}, error) {
 	toSerialize["audience"] = o.Audience
 	toSerialize["email"] = o.Email
 	toSerialize["kind"] = o.Kind
+	toSerialize["push"] = o.Push
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -149,6 +176,7 @@ func (o *MessageEmailPreference) UnmarshalJSON(data []byte) (err error) {
 		"audience",
 		"email",
 		"kind",
+		"push",
 	}
 
 	allProperties := make(map[string]interface{})
@@ -181,6 +209,7 @@ func (o *MessageEmailPreference) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "audience")
 		delete(additionalProperties, "email")
 		delete(additionalProperties, "kind")
+		delete(additionalProperties, "push")
 		o.AdditionalProperties = additionalProperties
 	}
 

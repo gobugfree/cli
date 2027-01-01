@@ -7,12 +7,13 @@ Name | Type | Description | Notes
 **Audience** | **string** |  | 
 **Email** | **bool** |  | 
 **Kind** | **string** |  | 
+**Push** | **bool** |  | 
 
 ## Methods
 
 ### NewMessageEmailPreference
 
-`func NewMessageEmailPreference(audience string, email bool, kind string, ) *MessageEmailPreference`
+`func NewMessageEmailPreference(audience string, email bool, kind string, push bool, ) *MessageEmailPreference`
 
 NewMessageEmailPreference instantiates a new MessageEmailPreference object
 This constructor will assign default values to properties that have it defined,
@@ -85,6 +86,26 @@ and a boolean to check if the value has been set.
 `func (o *MessageEmailPreference) SetKind(v string)`
 
 SetKind sets Kind field to given value.
+
+
+### GetPush
+
+`func (o *MessageEmailPreference) GetPush() bool`
+
+GetPush returns the Push field if non-nil, zero value otherwise.
+
+### GetPushOk
+
+`func (o *MessageEmailPreference) GetPushOk() (*bool, bool)`
+
+GetPushOk returns a tuple with the Push field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPush
+
+`func (o *MessageEmailPreference) SetPush(v bool)`
+
+SetPush sets Push field to given value.
 
 
 

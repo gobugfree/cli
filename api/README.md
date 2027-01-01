@@ -134,7 +134,13 @@ Class | Method | HTTP request | Description
 *NotificationsAPI* | [**GetNotifications**](docs/NotificationsAPI.md#getnotifications) | **Get** /notifications | The user&#39;s notifications, newest first, a page at a time
 *NotificationsAPI* | [**GetNotificationsByNotificationId**](docs/NotificationsAPI.md#getnotificationsbynotificationid) | **Get** /notifications/{notification_id} | Open one notification: marks it read and forwards to its entity; 404 for other users&#39; notifications (ADR-0009)
 *NotificationsAPI* | [**GetNotificationsPreferences**](docs/NotificationsAPI.md#getnotificationspreferences) | **Get** /notifications/preferences | The user&#39;s email notification switches, one per notification kind
+*NotificationsAPI* | [**GetNotificationsPush**](docs/NotificationsAPI.md#getnotificationspush) | **Get** /notifications/push | The devices the user receives push messages on, and the key a browser subscribes with
 *NotificationsAPI* | [**PostNotificationsPreferences**](docs/NotificationsAPI.md#postnotificationspreferences) | **Post** /notifications/preferences | Switch the user&#39;s email notifications per kind
+*NotificationsAPI* | [**PostNotificationsPush**](docs/NotificationsAPI.md#postnotificationspush) | **Post** /notifications/push | Turn on push messages on a device
+*NotificationsAPI* | [**PostNotificationsPushDelete**](docs/NotificationsAPI.md#postnotificationspushdelete) | **Post** /notifications/push/{subscription_id}/delete | Remove one of the user&#39;s push devices; 404 for other users&#39; devices
+*NotificationsAPI* | [**PostNotificationsPushPreferences**](docs/NotificationsAPI.md#postnotificationspushpreferences) | **Post** /notifications/push/preferences | Switch the user&#39;s push messages per kind
+*NotificationsAPI* | [**PostNotificationsPushRenew**](docs/NotificationsAPI.md#postnotificationspushrenew) | **Post** /notifications/push/renew | Keep a push device whose browser got a new subscription
+*NotificationsAPI* | [**PostNotificationsPushTest**](docs/NotificationsAPI.md#postnotificationspushtest) | **Post** /notifications/push/{subscription_id}/test | Send a test push message to one of the user&#39;s devices; refused within a minute of the last
 *NotificationsAPI* | [**PostNotificationsRead**](docs/NotificationsAPI.md#postnotificationsread) | **Post** /notifications/{notification_id}/read | Mark one notification of the user as read; 404 for other users&#39; notifications
 *NotificationsAPI* | [**PostNotificationsReadAll**](docs/NotificationsAPI.md#postnotificationsreadall) | **Post** /notifications/read-all | Mark every notification of the user as read
 *OnboardingAPI* | [**GetOnboarding**](docs/OnboardingAPI.md#getonboarding) | **Get** /onboarding | Researcher onboarding state: the current wizard step, conduct acceptance, and completion
@@ -267,6 +273,10 @@ Class | Method | HTTP request | Description
  - [MessageEmailPreferenceList](docs/MessageEmailPreferenceList.md)
  - [MessageNotification](docs/MessageNotification.md)
  - [MessageNotificationPage](docs/MessageNotificationPage.md)
+ - [MessagePushDevice](docs/MessagePushDevice.md)
+ - [MessagePushDevices](docs/MessagePushDevices.md)
+ - [MessagePushPreference](docs/MessagePushPreference.md)
+ - [MessagePushPreferenceList](docs/MessagePushPreferenceList.md)
  - [Organization](docs/Organization.md)
  - [OrganizationAcceptedInvitation](docs/OrganizationAcceptedInvitation.md)
  - [OrganizationInvitation](docs/OrganizationInvitation.md)

@@ -1540,12 +1540,16 @@
           },
           "kind": {
             "type": "string"
+          },
+          "push": {
+            "type": "boolean"
           }
         },
         "required": [
           "kind",
           "audience",
-          "email"
+          "email",
+          "push"
         ],
         "type": "object"
       },
@@ -1610,6 +1614,84 @@
           },
           "next": {
             "type": "integer"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "type": "object"
+      },
+      "MessagePushDevice": {
+        "properties": {
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "id": {
+            "type": "integer"
+          },
+          "lastError": {
+            "type": "string"
+          },
+          "lastSent": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "createdAt"
+        ],
+        "type": "object"
+      },
+      "MessagePushDevices": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/MessagePushDevice"
+            },
+            "type": "array"
+          },
+          "vapidPublicKey": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "items",
+          "vapidPublicKey"
+        ],
+        "type": "object"
+      },
+      "MessagePushPreference": {
+        "properties": {
+          "audience": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "push": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "kind",
+          "audience",
+          "push"
+        ],
+        "type": "object"
+      },
+      "MessagePushPreferenceList": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/MessagePushPreference"
+            },
+            "type": "array"
           }
         },
         "required": [
@@ -6140,7 +6222,7 @@
                 }
               }
             },
-            "description": "The email switches"
+            "description": "The email switch of each kind, with its push switch beside it"
           },
           "default": {
             "content": {
@@ -6277,6 +6359,13 @@
                     ],
                     "type": "string"
                   },
+                  "monthly_report_ready": {
+                    "description": "Organization members: send \"on\" for email when the monthly report is ready, omit to switch it off",
+                    "enum": [
+                      "on"
+                    ],
+                    "type": "string"
+                  },
                   "org_report_awaiting_feedback": {
                     "description": "Organization members: send \"on\" for email on reports awaiting your decision, omit to switch it off",
                     "enum": [
@@ -6402,6 +6491,13 @@
                       "on"
                     ],
                     "type": "string"
+                  },
+                  "weekly_summary": {
+                    "description": "Organization members: send \"on\" for the weekly security summary by email, omit to switch it off",
+                    "enum": [
+                      "on"
+                    ],
+                    "type": "string"
                   }
                 },
                 "type": "object"
@@ -6426,6 +6522,546 @@
           }
         },
         "summary": "Switch the user's email notifications per kind",
+        "tags": [
+          "notifications"
+        ]
+      }
+    },
+    "/notifications/push": {
+      "get": {
+        "operationId": "getNotificationsPush",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MessagePushDevices"
+                }
+              }
+            },
+            "description": "The user's devices, never an endpoint or a key of one"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "The devices the user receives push messages on, and the key a browser subscribes with",
+        "tags": [
+          "notifications"
+        ]
+      },
+      "post": {
+        "description": "Takes the subscription a browser got from its push service. The same endpoint again replaces its device. At most 10 devices per user.",
+        "operationId": "postNotificationsPush",
+        "requestBody": {
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "properties": {
+                  "auth": {
+                    "maxLength": 100,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "endpoint": {
+                    "maxLength": 2048,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "name": {
+                    "maxLength": 100,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "p256dh": {
+                    "maxLength": 200,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "vapidKey": {
+                    "maxLength": 100,
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "vapidKey",
+                  "endpoint",
+                  "p256dh",
+                  "auth",
+                  "name"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MessagePushDevice"
+                }
+              }
+            },
+            "description": "The device"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "Turn on push messages on a device",
+        "tags": [
+          "notifications"
+        ]
+      }
+    },
+    "/notifications/push/preferences": {
+      "post": {
+        "operationId": "postNotificationsPushPreferences",
+        "requestBody": {
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "properties": {
+                  "availability_certificate_expiring": {
+                    "description": "Organization members: send \"on\" for email before a certificate ends that one of your availability checks sees, omit to switch it off",
+                    "enum": [
+                      "on"
+                    ],
+                    "type": "string"
+                  },
+                  "availability_domain_expiring": {
+                    "description": "Organization members: send \"on\" for email before the registration of a domain ends that one of your availability checks watches, omit to switch it off",
+                    "enum": [
+                      "on"
+                    ],
+                    "type": "string"
+                  },
+                  "availability_down": {
+                    "description": "Organization members: send \"on\" for email when an availability check of your organization fails, omit to switch it off",
+                    "enum": [
+                      "on"
+                    ],
+                    "type": "string"
+                  },
+                  "availability_recovered": {
+                    "description": "Organization members: send \"on\" for email when an availability check answers again after an incident, omit to switch it off",
+                    "enum": [
+                      "on"
+                    ],
+                    "type": "string"
+                  },
+                  "deliverable_released": {
+                    "description": "Organization members: send \"on\" for email on released engagement deliverables, omit to switch it off",
+                    "enum": [
+                      "on"
+                    ],
+                    "type": "string"
+                  },
+                  "engagement_rules_changed": {
+                    "description": "Send \"on\" for email on program rule changes, omit to switch it off",
+                    "enum": [
+                      "on"
+                    ],
+                    "type": "string"
+                  },
+                  "engagement_status_changed": {
+                    "description": "Send \"on\" for email on program status changes, omit to switch it off",
+                    "enum": [
+                      "on"
+                    ],
+                    "type": "string"
+                  },
+                  "exposure_lookalike_registered": {
+                    "description": "Organization members: send \"on\" for email when a domain that is easily taken for one of yours is registered, omit to switch it off",
+                    "enum": [
+                      "on"
+                    ],
+                    "type": "string"
+                  },
+                  "exposure_subdomains_found": {
+                    "description": "Organization members: send \"on\" for email when a subdomain that was not listed before is found, omit to switch it off",
+                    "enum": [
+                      "on"
+                    ],
+                    "type": "string"
+                  },
+                  "exposure_surface_grew": {
+                    "description": "Organization members: send \"on\" for email when a new open port or a subdomain that can be taken over is found, omit to switch it off",
+                    "enum": [
+                      "on"
+                    ],
+                    "type": "string"
+                  },
+                  "findings_due_soon": {
+                    "description": "Organization members: send \"on\" for email when open findings are due in the next days, omit to switch it off",
+                    "enum": [
+                      "on"
+                    ],
+                    "type": "string"
+                  },
+                  "findings_exploited": {
+                    "description": "Organization members: send \"on\" for email when the vulnerability behind an open finding is known to be exploited, omit to switch it off",
+                    "enum": [
+                      "on"
+                    ],
+                    "type": "string"
+                  },
+                  "findings_overdue": {
+                    "description": "Organization members: send \"on\" for email when the deadline of open findings has passed, omit to switch it off",
+                    "enum": [
+                      "on"
+                    ],
+                    "type": "string"
+                  },
+                  "github_stopped": {
+                    "description": "Organization administrators: send \"on\" for email when a connected GitHub repository takes no issues any more, omit to switch it off",
+                    "enum": [
+                      "on"
+                    ],
+                    "type": "string"
+                  },
+                  "location_offline": {
+                    "description": "Organization members: send \"on\" for email when one of your organization's own locations no longer answers, omit to switch it off",
+                    "enum": [
+                      "on"
+                    ],
+                    "type": "string"
+                  },
+                  "location_online": {
+                    "description": "Organization members: send \"on\" for email when one of your organization's own locations answers again, omit to switch it off",
+                    "enum": [
+                      "on"
+                    ],
+                    "type": "string"
+                  },
+                  "monthly_report_ready": {
+                    "description": "Organization members: send \"on\" for email when the monthly report is ready, omit to switch it off",
+                    "enum": [
+                      "on"
+                    ],
+                    "type": "string"
+                  },
+                  "org_report_awaiting_feedback": {
+                    "description": "Organization members: send \"on\" for email on reports awaiting your decision, omit to switch it off",
+                    "enum": [
+                      "on"
+                    ],
+                    "type": "string"
+                  },
+                  "org_report_comment_added": {
+                    "description": "Organization members: send \"on\" for email on messages to you on program reports, omit to switch it off",
+                    "enum": [
+                      "on"
+                    ],
+                    "type": "string"
+                  },
+                  "org_report_status_changed": {
+                    "description": "Organization members: send \"on\" for email on status changes of program reports, omit to switch it off",
+                    "enum": [
+                      "on"
+                    ],
+                    "type": "string"
+                  },
+                  "org_report_submitted": {
+                    "description": "Organization members: send \"on\" for email on new reports to your programs, omit to switch it off",
+                    "enum": [
+                      "on"
+                    ],
+                    "type": "string"
+                  },
+                  "organization_domain_proof_failing": {
+                    "description": "Organization members: send \"on\" for email when the DNS record that proves one of your domains goes missing, omit to switch it off",
+                    "enum": [
+                      "on"
+                    ],
+                    "type": "string"
+                  },
+                  "organization_domain_proof_lost": {
+                    "description": "Organization members: send \"on\" for email when the proof of one of your domains has ended, omit to switch it off",
+                    "enum": [
+                      "on"
+                    ],
+                    "type": "string"
+                  },
+                  "organization_join_decided": {
+                    "description": "Send \"on\" for email on decisions on your requests to join an organization, omit to switch it off",
+                    "enum": [
+                      "on"
+                    ],
+                    "type": "string"
+                  },
+                  "organization_join_requested": {
+                    "description": "Organization members: send \"on\" for email on join requests from your verified email domains, omit to switch it off",
+                    "enum": [
+                      "on"
+                    ],
+                    "type": "string"
+                  },
+                  "report_comment_added": {
+                    "description": "Send \"on\" for email on new report comments, omit to switch it off",
+                    "enum": [
+                      "on"
+                    ],
+                    "type": "string"
+                  },
+                  "report_info_requested": {
+                    "description": "Send \"on\" for email on information requests, omit to switch it off",
+                    "enum": [
+                      "on"
+                    ],
+                    "type": "string"
+                  },
+                  "report_status_changed": {
+                    "description": "Send \"on\" for email on report status changes, omit to switch it off",
+                    "enum": [
+                      "on"
+                    ],
+                    "type": "string"
+                  },
+                  "scan_finished": {
+                    "description": "Organization members: send \"on\" for email when a scan of an asset has finished, omit to switch it off",
+                    "enum": [
+                      "on"
+                    ],
+                    "type": "string"
+                  },
+                  "scan_late_finding": {
+                    "description": "Organization members: send \"on\" for email when a weakness showed after an extended scan had finished, omit to switch it off",
+                    "enum": [
+                      "on"
+                    ],
+                    "type": "string"
+                  },
+                  "scan_report_published": {
+                    "description": "Organization members: send \"on\" for email on new scan reports, omit to switch it off",
+                    "enum": [
+                      "on"
+                    ],
+                    "type": "string"
+                  },
+                  "scan_schedule_paused": {
+                    "description": "Organization administrators: send \"on\" for email when the planned scans of an asset are paused, omit to switch it off",
+                    "enum": [
+                      "on"
+                    ],
+                    "type": "string"
+                  },
+                  "scanner_outdated": {
+                    "description": "Organization members: send \"on\" for email when one of your organization's own scanners needs an update, omit to switch it off",
+                    "enum": [
+                      "on"
+                    ],
+                    "type": "string"
+                  },
+                  "upload_link_received": {
+                    "description": "Organization members: send \"on\" for email on files that arrive through your upload links, omit to switch it off",
+                    "enum": [
+                      "on"
+                    ],
+                    "type": "string"
+                  },
+                  "version_decided": {
+                    "description": "Send \"on\" for email on content review decisions (a program, the organization profile, an asset), omit to switch it off",
+                    "enum": [
+                      "on"
+                    ],
+                    "type": "string"
+                  },
+                  "weekly_summary": {
+                    "description": "Organization members: send \"on\" for the weekly security summary by email, omit to switch it off",
+                    "enum": [
+                      "on"
+                    ],
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MessagePushPreferenceList"
+                }
+              }
+            },
+            "description": "The push switches"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "Switch the user's push messages per kind",
+        "tags": [
+          "notifications"
+        ]
+      }
+    },
+    "/notifications/push/renew": {
+      "post": {
+        "description": "Takes the endpoints that ended since the platform last answered, at most 10, and the subscription the push service gave in their place. The device that holds one of them keeps its id and its name; 410 when the user has no such device, or the subscription was made for another public key than the platform's.",
+        "operationId": "postNotificationsPushRenew",
+        "requestBody": {
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "properties": {
+                  "auth": {
+                    "maxLength": 100,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "endpoint": {
+                    "maxLength": 2048,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "p256dh": {
+                    "maxLength": 200,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "replaces": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "maxItems": 10,
+                    "minItems": 1,
+                    "type": "array"
+                  },
+                  "vapidKey": {
+                    "maxLength": 100,
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "vapidKey",
+                  "replaces",
+                  "endpoint",
+                  "p256dh",
+                  "auth"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "JSON when the request accepts application/json, HTML otherwise."
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "Keep a push device whose browser got a new subscription",
+        "tags": [
+          "notifications"
+        ]
+      }
+    },
+    "/notifications/push/{subscription_id}/delete": {
+      "post": {
+        "operationId": "postNotificationsPushDelete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "subscription_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "JSON when the request accepts application/json, HTML otherwise."
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "Remove one of the user's push devices; 404 for other users' devices",
+        "tags": [
+          "notifications"
+        ]
+      }
+    },
+    "/notifications/push/{subscription_id}/test": {
+      "post": {
+        "operationId": "postNotificationsPushTest",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "subscription_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "JSON when the request accepts application/json, HTML otherwise."
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "Send a test push message to one of the user's devices; refused within a minute of the last",
         "tags": [
           "notifications"
         ]
